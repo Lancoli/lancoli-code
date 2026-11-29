@@ -106,7 +106,8 @@ h1 em { color: var(--accent) }
     text-decoration: none;
     transition: border-color 280ms, background-color 280ms;
 }
-.door:hover, .door:focus-visible { border-color: var(--accent); outline: none }
+.door:hover, .door:focus-visible { border-color: var(--accent) }
+.door:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 .door-for { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent) }
 .door-what { grid-column: 1; font-size: 17px; font-weight: 700; letter-spacing: -.01em }
 .door-arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 22px; color: var(--muted) }
@@ -253,7 +254,7 @@ h3 { margin: 0; font-size: 18px; letter-spacing: -.01em }
 a.card:hover { border-color: var(--accent) }
 a.card:hover .card-go { color: var(--accent) }
 a.card:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 3px }
-.card.is-local { opacity: .8 }
+.card.is-local { border-style: dashed }
 
 .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
 .card-go { font-family: var(--mono); font-size: 12px; color: var(--muted); transition: color 280ms }
