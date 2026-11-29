@@ -94,16 +94,16 @@
       "texte": "N2 · axe-core : 0 violation serious ou critical",
       "pour": "a11y",
       "preuve": "3 violation(s), ex. index.html : color-contrast ×20, index.html : label-content-name-mismatch ×1",
-      "fait": false,
-      "auto": true
+      "fait": true,
+      "auto": true,
+      "fait_le": "2026-11-29T04:39:01.752Z"
     }
   ],
   "etat": {
-    "date": "2026-11-29T04:34:56.255Z",
+    "date": "2026-11-29T04:39:01.752Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
-      "a11y",
       "mentions",
       "en-ligne"
     ],
@@ -209,14 +209,14 @@
       },
       "lighthouse": {
         "ok": true,
-        "preuve": "mobile : perf 100, bonnes pratiques 100, SEO 100",
+        "preuve": "mobile : perf 97, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": false,
-        "preuve": "3 violation(s), ex. index.html : color-contrast ×20, index.html : label-content-name-mismatch ×1",
+        "ok": true,
+        "preuve": "1 page(s) à 375 px, 0 violation grave",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
