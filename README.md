@@ -22,7 +22,23 @@ Static site, no build step.
 
 - Projects and log entries: `js/journey.js`, each text as `{ fr, en }`.
 - Interface text: `i18n/fr.json` and `i18n/en.json` (same keys in both).
-- Project screenshots: `node tools/capture-projects.js` writes `assets/<id>.jpg`.
+- Project screenshots: `node tools/capture-projects.js` writes `assets/<id>.jpg` (HAL must be serving the sites on
+  port 4101, Jondi on 4021). The `.webp` copies next to them are made by `node tools/images.mjs webp LancoliCode`
+  from the portfolio root.
+- Mastering sequence shown on the Studio card: `node tools/sequence.mjs` rebuilds `data/sequence-mastering.json` from
+  the Lancoli Studio code (`--check` to verify only).
+- Open Graph image: `node tools/generate-og-image-playwright.mjs` writes `assets/og-image.png`.
+
+## Structure
+
+- `index.html` (the page), `404.html`, `robots.txt`, `sitemap.xml`
+- `css/code.css`, `js/` (`code.js` page, `journey.js` content, `i18n.js`, `analytics.js`), `i18n/`, `data/`, `assets/`
+- `tests/`, `tools/`, `docs/` (product, operations, privacy, design system), `retours/` (feedback widget, shared copy)
+
+## Tests
+
+- `npm test`: `tests/smoke.mjs` (page and resources) then `tests/content.mjs` (links, `journey.js` data, i18n keys).
+- `npm run test:e2e`: `tests/e2e.mjs`, critical path in a browser with the production CSP.
 
 ## Quality
 
