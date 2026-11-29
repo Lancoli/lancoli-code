@@ -70,7 +70,7 @@
   // ---- front page: issue number (one log entry = one edition), date, figures
   function renderFront() {
     const last = log[0];
-    $('issue-number').textContent = `N° ${log.length}`;
+    $('issue-number').textContent = t('front.issue', { n: log.length });
     $('front-date').textContent = last ? day(last.date).toLocaleDateString(i18n.locale(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
     const online = projects.filter((p) => p.url).length;
     const technologies = new Set(projects.flatMap((p) => p.stack || [])).size;
@@ -130,6 +130,7 @@
   function renderStack() {
     const stack = $('projects');
     stack.replaceChildren();
+    if (!projects.length) return empty(stack, t('projects.empty'));
     projects.forEach((p, i) => {
       const f = el('article', 'project-card');
       f.id = `project-${p.id}`;
