@@ -145,6 +145,7 @@
         img.src = p.image;
         img.alt = t('project.image_alt', { name: pick(p.name) });
         img.loading = 'lazy';
+        img.decoding = 'async';
         img.width = 1600;
         img.height = 900;
         f.appendChild(img);
