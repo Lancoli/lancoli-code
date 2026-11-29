@@ -22,7 +22,7 @@ designs his own interfaces and builds his own tooling.
 
 ## Next version · N2
 
-- [ ] Decide the horizon (job, freelance, or both): open target since 26/11
+- [ ] Horizon decided 29/11: both job and freelance, the page speaks to recruiters and web clients
 - [ ] One case-study card per flagship project (problem → choices → result, captures at 3 widths)
 - [ ] Downloadable CV, links to GitHub repos once they go public (N2)
 - [ ] Clear offer for web clients: showcase site, small shop, local tool

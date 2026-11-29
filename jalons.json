@@ -1,12 +1,12 @@
 {
   "projet": "LancoliCode",
-  "but": "Montrer mes projets de développement, pour l'emploi et les clients web.",
+  "but": "Montrer mes projets de développement, pour l'emploi et pour des clients freelance (web).",
   "cibles": [
     {
       "id": "horizon",
       "niveau": "N2",
-      "texte": "À PRÉCISER : horizon non tranché le 26/11",
-      "decide": "à préciser"
+      "texte": "Les deux : emploi (CV, études de cas) et freelance (offre claire pour clients web)",
+      "decide": "toi"
     }
   ],
   "jalons": [
@@ -31,7 +31,7 @@
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
       "preuve": "3 commit(s) non poussé(s)",
-      "fait": true,
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T03:26:52.104Z"
     },
@@ -48,7 +48,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "3 fichier(s) non commité(s)",
+      "preuve": "5 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-28T16:37:16.678Z"
@@ -67,9 +67,9 @@
       "texte": "N1 · chaque page s'ouvre sans erreur JS ni ressource en erreur",
       "pour": "console",
       "preuve": "1 erreur(s), ex. index.html : Unexpected identifier 's' (dernier passage)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-27T12:10:37.854Z"
+      "fait_le": "2026-11-29T04:30:59.208Z"
     },
     {
       "id": "auto-licence",
@@ -91,24 +91,25 @@
     }
   ],
   "etat": {
-    "date": "2026-11-29T03:26:52.104Z",
+    "date": "2026-11-29T04:32:04.098Z",
     "niveau": null,
     "prochain": "N0",
     "bloque": [
-      "git"
+      "git",
+      "github"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "3 fichier(s) non commité(s)",
+        "preuve": "5 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/lancoli-code.git",
+        "ok": false,
+        "preuve": "3 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
@@ -135,15 +136,15 @@
         "type": "auto"
       },
       "console": {
-        "ok": false,
-        "preuve": "1 erreur(s), ex. index.html : Unexpected identifier 's' (dernier passage)",
+        "ok": true,
+        "preuve": "1 page(s) sans erreur",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
         "ok": true,
-        "preuve": "1 page(s) à 375 px (dernier passage)",
+        "preuve": "1 page(s) à 375 px",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
         "type": "auto"
@@ -184,15 +185,15 @@
         "type": "auto"
       },
       "page404": {
-        "ok": false,
-        "preuve": "404.html absent",
+        "ok": true,
+        "preuve": "404.html",
         "niveau": "N2",
         "texte": "page d’erreur 404 soignée (404.html)",
         "type": "auto"
       },
       "donnees-structurees": {
-        "ok": false,
-        "preuve": "pas de JSON-LD dans index.html",
+        "ok": true,
+        "preuve": "JSON-LD dans index.html",
         "niveau": "N2",
         "texte": "données structurées schema.org (JSON-LD) sur l’accueil",
         "type": "auto"
