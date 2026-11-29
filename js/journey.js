@@ -80,13 +80,13 @@ window.JOURNEY = {
     {
       id: 'archive',
       kind: { fr: 'Boutique', en: 'Shop' },
-      answers: { fr: 'Vendre des boutures de plantes rares comme on ouvre une armoire de collectionneur.', en: 'Sell cuttings of rare plants the way you open a collector\'s cabinet.' },
+      answers: { fr: 'Offrir des graines et des plantes rares, avec la pharmacopée pour fil conducteur.', en: 'Offer seeds and rare plants, with pharmacopoeia as the common thread.' },
       color: '#a0784a',
       name: 'Archive Botanique',
       url: HAL ? '../ArchiveBotanique/' : null,
       description: {
-        fr: 'Boutique de boutures en tube : quatre armoires éclairées au néon, fiches, colis et herbier à compléter. Prototype, paiement pas encore branché.',
-        en: 'A shop of cuttings in tubes: four neon-lit cabinets, plant sheets, parcels and a herbarium to complete. Prototype, payment not wired yet.',
+        fr: 'Boutique de plantes rares : une grainothèque, un axe pharmacopée, et des boutures réservées aux cadeaux et à la collection. Armoires éclairées au néon, fiches, colis et herbier à compléter. Prototype, paiement pas encore branché.',
+        en: 'A shop of rare plants: a seed library, a pharmacopoeia focus, and cuttings kept for gifts and the collection. Neon-lit cabinets, plant sheets, parcels and a herbarium to complete. Prototype, payment not wired yet.',
       },
       stack: ['HTML', 'CSS', 'JavaScript', 'SVG'],
       image: 'assets/archive.jpg',
@@ -104,6 +104,20 @@ window.JOURNEY = {
       },
       stack: ['Node.js', 'three.js', 'Playwright'],
       image: 'assets/hal.jpg',
+    },
+    {
+      id: 'kairos',
+      idea: true,
+      kind: { fr: 'Idée', en: 'Idea' },
+      answers: { fr: 'Saisir ses opportunités dans un cockpit gamifié, pour mieux gérer sa vie et ses projets.', en: 'Capture your opportunities in a gamified cockpit, to better run your life and your projects.' },
+      color: '#b8458f',
+      name: 'Kairos',
+      url: null,
+      description: {
+        fr: 'Un cockpit gamifié de saisie d\'opportunités, assistant de vie et de gestion de projet, lié à Hal. Au stade de l\'idée.',
+        en: 'A gamified cockpit to capture opportunities, an assistant for life and project management, linked to Hal. At the idea stage.',
+      },
+      stack: [],
     },
     {
       id: 'code',

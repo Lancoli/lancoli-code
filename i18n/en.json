@@ -28,6 +28,7 @@
   "nav.gallery": "Gallery ↗",
   "nav.label": "Other sites",
   "nav.studio": "Studio ↗",
+  "project.idea": "Idea",
   "project.image_alt": "Screenshot of the {name} project",
   "project.local": "Local, not online",
   "project.log": "Log",

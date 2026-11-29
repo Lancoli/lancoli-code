@@ -110,7 +110,7 @@
       f.style.setProperty('--c', colorOf(p));
       const head = el('header', 'project-card-head');
       head.append(el('span', 'project-card-num', String(i + 1).padStart(2, '0')), el('span', 'project-card-kind', pick(p.kind)));
-      const status = el(p.url ? 'a' : 'span', 'project-card-status', p.url ? t('project.open') : t('project.local'));
+      const status = el(p.url ? 'a' : 'span', 'project-card-status', p.url ? t('project.open') : t(p.idea ? 'project.idea' : 'project.local'));
       if (p.url) link(status, p.url);
       head.appendChild(status);
       f.appendChild(head);
