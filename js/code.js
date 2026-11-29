@@ -99,6 +99,32 @@
     }));
   }
 
+  // ---- motion sequence of a tool: the stages come from its code (tools/sequence.mjs → data/sequence-<tool>.json)
+  const sequences = {};
+  const SEQ_TEXT = {
+    title: { fr: 'Le mastering, étape par étape', en: 'Mastering, step by step' },
+    note: { fr: 'Les étapes sont lues dans le code de l’outil, dans l’ordre où il les exécute.', en: 'The stages are read from the tool’s code, in the order it runs them.' },
+  };
+  function sequence(seq) {
+    const box = el('figure', 'sequence');
+    box.style.setProperty('--n', seq.stages.length);
+    box.append(el('figcaption', 'sequence-title', pick(SEQ_TEXT.title)));
+    const track = el('ol', 'sequence-track');
+    seq.stages.forEach((s, i) => {
+      const li = el('li', 'sequence-stage', pick(s));
+      li.style.setProperty('--k', i);
+      li.style.setProperty('--at', s.at);
+      track.appendChild(li);
+    });
+    box.append(track, el('p', 'sequence-note', pick(SEQ_TEXT.note)));
+    return box;
+  }
+  // one file per project that has a sequence (project.sequence = the tool's name)
+  function loadSequences() {
+    return Promise.all(projects.filter((p) => p.sequence).map((p) => fetch(`data/sequence-${p.sequence}.json`)
+      .then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) sequences[p.id] = d; }).catch(() => {})));
+  }
+
   // ---- 01 the stack: one card per project; while scrolling, each one settles on the previous one
   function renderStack() {
     const stack = $('projects');
@@ -140,6 +166,8 @@
       } else latest.textContent = t('project.no_entry');
       right.appendChild(latest);
       f.append(left, right);
+      const seq = sequences[p.id];
+      if (seq) f.appendChild(sequence(seq));
       stack.appendChild(f);
     });
     // the cards slide into place as they enter the screen
@@ -307,5 +335,5 @@
 
   $('lang-switch').addEventListener('click', () => i18n.set(i18n.lang === 'fr' ? 'en' : 'fr'));
   document.addEventListener('i18n:change', render);
-  i18n.ready.then(render);
+  i18n.ready.then(() => loadSequences().then(render));
 })();

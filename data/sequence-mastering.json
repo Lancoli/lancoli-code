@@ -1,0 +1,52 @@
+{
+  "tool": "mastering",
+  "project": "studio",
+  "source": "LancoliStudio/js/tools/mastering-dsp.js › master()",
+  "stages": [
+    {
+      "fr": "Égalisation",
+      "en": "Equalisation",
+      "at": 0.05
+    },
+    {
+      "fr": "De-esser",
+      "en": "De-esser",
+      "at": 0.12
+    },
+    {
+      "fr": "Multibande",
+      "en": "Multiband",
+      "at": 0.18
+    },
+    {
+      "fr": "Compression",
+      "en": "Compression",
+      "at": 0.28
+    },
+    {
+      "fr": "Stéréo",
+      "en": "Stereo",
+      "at": 0.35
+    },
+    {
+      "fr": "Crêtes réelles",
+      "en": "True peaks",
+      "at": 0.45
+    },
+    {
+      "fr": "Volume",
+      "en": "Loudness",
+      "at": 0.55
+    },
+    {
+      "fr": "Vérification",
+      "en": "Check",
+      "at": 0.92
+    },
+    {
+      "fr": "Terminé",
+      "en": "Done",
+      "at": 1
+    }
+  ]
+}

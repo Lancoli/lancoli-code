@@ -322,6 +322,19 @@ a.project-name:focus-visible { color: var(--accent); outline: 2px solid var(--ac
 
 .bottom { padding-top: 32px; border-top: 1px solid var(--line); color: var(--muted) }
 
+/* ---- motion sequence of a tool: each stage lights up in the order (and at the pace) of the tool's own code ---- */
+.sequence { grid-column: 1 / -1; margin: 8px 0 0; padding-top: 16px; border-top: 1px dashed var(--line) }
+.sequence-title { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted) }
+.sequence-track { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px }
+.sequence-stage { padding: 8px 12px; border: 1px solid var(--c); border-radius: 999px; font-family: var(--mono); font-size: 12px; color: var(--ink); background: color-mix(in srgb, var(--c) 14%, transparent) }
+.sequence-note { margin: 12px 0 0; font-size: 13px; color: var(--muted) }
+.project-card.is-pending .sequence-stage { color: var(--muted); background: transparent; border-color: var(--line) }
+.project-card.is-pending.is-seen .sequence-stage { animation: sequence-lit 400ms var(--ease-out) both; animation-delay: calc(var(--at) * 4s) }
+@keyframes sequence-lit {
+    from { color: var(--muted); background: transparent; border-color: var(--line) }
+    to { color: var(--ink); background: color-mix(in srgb, var(--c) 14%, transparent); border-color: var(--c) }
+}
+
 @media (max-width: 640px) {
     .page { padding: 24px 16px 32px }
     .doors { grid-template-columns: 1fr }

@@ -38,6 +38,7 @@ window.JOURNEY = {
         en: 'The sound: listening, beats, and in-browser tools (mastering, BPM, stem separation, covers, video stories).',
       },
       stack: ['JavaScript', 'Web Audio', 'Web Workers', 'Canvas', 'MediaRecorder', 'ONNX Runtime', 'WebGPU', 'Demucs', 'Motion'],
+      sequence: 'mastering', // data/sequence-mastering.json, built by tools/sequence.mjs
       image: 'assets/studio.jpg',
     },
     {
