@@ -3,9 +3,14 @@
 // (HAL must be serving the sites on port 4101, and Jondi on 4021).
 
 // Playwright: this folder's install if any, otherwise HAL's (playwright-core, driving the system Edge).
+import { createRequire } from 'node:module';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const { chromium } = (() => { try { return require('playwright'); } catch { return require('../../Hal/node_modules/playwright-core'); } })();
-const fs = require('fs/promises');
-const path = require('path');
 
 // Projects to capture, with their local URLs (through HAL on port 4101)
 const captures = [
