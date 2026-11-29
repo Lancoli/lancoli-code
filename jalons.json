@@ -31,9 +31,9 @@
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
       "preuve": "3 commit(s) non poussé(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-27T04:17:11.643Z"
+      "fait_le": "2026-11-29T03:26:52.104Z"
     },
     {
       "id": "auto-readme",
@@ -48,7 +48,7 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "5 fichier(s) non commité(s)",
+      "preuve": "3 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
       "fait_le": "2026-11-28T16:37:16.678Z"
@@ -91,25 +91,24 @@
     }
   ],
   "etat": {
-    "date": "2026-11-28T19:51:11.504Z",
+    "date": "2026-11-29T03:26:52.104Z",
     "niveau": null,
     "prochain": "N0",
     "bloque": [
-      "git",
-      "github"
+      "git"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "5 fichier(s) non commité(s)",
+        "preuve": "3 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
-        "ok": false,
-        "preuve": "3 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/lancoli-code.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
