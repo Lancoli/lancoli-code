@@ -31,9 +31,9 @@
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
       "preuve": "3 commit(s) non poussé(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T03:26:52.104Z"
+      "fait_le": "2026-11-29T04:33:17.185Z"
     },
     {
       "id": "auto-readme",
@@ -49,9 +49,9 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "5 fichier(s) non commité(s)",
-      "fait": false,
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-28T16:37:16.678Z"
+      "fait_le": "2026-11-29T04:33:17.185Z"
     },
     {
       "id": "auto-liens",
@@ -88,28 +88,37 @@
       "fait": true,
       "auto": true,
       "fait_le": "2026-11-27T03:37:35.486Z"
+    },
+    {
+      "id": "auto-a11y",
+      "texte": "N2 · axe-core : 0 violation serious ou critical",
+      "pour": "a11y",
+      "preuve": "3 violation(s), ex. index.html : color-contrast ×20, index.html : label-content-name-mismatch ×1",
+      "fait": false,
+      "auto": true
     }
   ],
   "etat": {
-    "date": "2026-11-29T04:32:04.098Z",
-    "niveau": null,
-    "prochain": "N0",
+    "date": "2026-11-29T04:34:56.255Z",
+    "niveau": "N1",
+    "prochain": "N2",
     "bloque": [
-      "git",
-      "github"
+      "a11y",
+      "mentions",
+      "en-ligne"
     ],
     "humain": {},
     "criteres": {
       "git": {
-        "ok": false,
-        "preuve": "5 fichier(s) non commité(s)",
+        "ok": true,
+        "preuve": "propre",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "auto"
       },
       "github": {
-        "ok": false,
-        "preuve": "3 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/lancoli-code.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "auto"
@@ -199,15 +208,15 @@
         "type": "auto"
       },
       "lighthouse": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": true,
+        "preuve": "mobile : perf 100, bonnes pratiques 100, SEO 100",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
-        "ok": null,
-        "preuve": "outil pas encore installé",
+        "ok": false,
+        "preuve": "3 violation(s), ex. index.html : color-contrast ×20, index.html : label-content-name-mismatch ×1",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"

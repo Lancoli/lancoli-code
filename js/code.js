@@ -194,7 +194,7 @@
     const H = H0 + lines.length * STEP + 10;
     const x = (iso) => G + ((day(iso).getTime() - t0) / Math.max(1, t1 - t0)) * (W - G - D);
     const y = (i) => H0 + i * STEP + STEP / 2;
-    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': t('map.aria', { lines: lines.length, steps: log.length }) });
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, role: 'group', 'aria-label': t('map.aria', { lines: lines.length, steps: log.length }) });
 
     // the months, in the background
     const m = day(log.at(-1).date);
