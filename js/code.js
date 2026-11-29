@@ -1,3 +1,4 @@
+/* global i18n -- window.i18n, defined by js/i18n.js (loaded before this script) */
 // LancoliCode rendering from window.JOURNEY (journey.js):
 //   the front page (figures), "At a glance" (projects grouped by kind), the stack of project cards, the metro map of
 //   the log (one line per project, one station per step), the filterable log, then the career path if filled in.
