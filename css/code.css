@@ -8,7 +8,7 @@
     --muted: #6f6a63;
     --line: rgba(23, 23, 23, .12);
     --card: rgba(255, 255, 255, .6);
-    --accent: #3d7a5c;
+    --accent: oklch(52% 0.075 160);
     --shadow-1: 0 1px 2px oklch(0% 0 0 / .12), 0 4px 12px oklch(0% 0 0 / .08);
     --shadow-2: 0 2px 4px oklch(0% 0 0 / .14), 0 16px 40px oklch(0% 0 0 / .16);
     --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
@@ -41,7 +41,7 @@
         --muted: #9a958d;
         --line: rgba(236, 235, 231, .14);
         --card: rgba(255, 255, 255, .04);
-        --accent: #7cc39c;
+        --accent: oklch(77% 0.095 158);
     }
 }
 
