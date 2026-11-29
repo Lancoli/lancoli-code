@@ -2,27 +2,37 @@
 
 > The product roadmap: what I want to show, what must be available, in which order.
 > Technical milestones (N0–N3) stay in the Chantier. Check `- [x]` when it's live.
+> First version drafted by Claude on 29/11/2026 from the README, jalons and known profile: to be corrected, reordered.
 
 ## For whom, for what
 
-In one or two sentences: who it's for, what it brings them.
+Recruiters and web clients. They see, in two minutes, a front-end / UX developer who ships complete products,
+designs his own interfaces and builds his own tooling.
 
 ## What I want to present
 
-What people should see and remember when they arrive.
+- Three to five flagship projects with a capture, the problem, the stack, what I did: Jondi ça bouge, LancoliStudio, HAL, Archive Botanique.
+- A profile line: UX, design, front-end, plus audio (Web Audio) and AI-agent tooling as rare skills.
+- The logbook as proof of regular work.
+- Contact / CV in one click.
 
 ## Available now
 
-- [x] …
+- [x] Project library page, logbook, French by default with `?lang=en`
 
-## Next version
+## Next version · N2
 
-- [ ] …
+- [ ] Decide the horizon (job, freelance, or both): open target since 26/11
+- [ ] One case-study card per flagship project (problem → choices → result, captures at 3 widths)
+- [ ] Downloadable CV, links to GitHub repos once they go public (N2)
+- [ ] Clear offer for web clients: showcase site, small shop, local tool
 
 ## Later
 
-- [ ] …
+- [ ] Short case studies as articles (Web Audio mastering, Dijon event aggregation, agent-driven workflow)
+- [ ] Testimonials from real clients
 
 ## Not planned
 
-What the product won't do, to stay simple.
+- A blog with regular posts.
+- Showing private projects (Rose, Cinématographe).
