@@ -24,7 +24,7 @@ window.JOURNEY = {
         en: 'The artist website: gallery, projects, approach, contact, and the graffiti wall to paint. Bilingual FR / EN.',
       },
       stack: ['HTML', 'CSS', 'JavaScript', 'i18n', 'three.js', 'WebGL', 'Canvas'],
-      image: 'assets/lancoli.jpg',
+      image: 'assets/lancoli.jpg.webp',
     },
     {
       id: 'studio',
@@ -39,7 +39,7 @@ window.JOURNEY = {
       },
       stack: ['JavaScript', 'Web Audio', 'Web Workers', 'Canvas', 'MediaRecorder', 'ONNX Runtime', 'WebGPU', 'Demucs', 'Motion'],
       sequence: 'mastering', // data/sequence-mastering.json, built by tools/sequence.mjs
-      image: 'assets/studio.jpg',
+      image: 'assets/studio.jpg.webp',
     },
     {
       id: 'jondi',
@@ -51,7 +51,7 @@ window.JOURNEY = {
       url: HAL ? 'http://localhost:4021/' : '/jondi/',
       description: { fr: 'Agrégateur des événements à Dijon, croisé avec le réseau Divia.', en: 'Aggregator of events in Dijon, matched with the Divia transit network.' },
       stack: ['Node.js', 'Cheerio', 'Leaflet', 'GTFS'],
-      image: 'assets/jondi.jpg',
+      image: 'assets/jondi.jpg.webp',
     },
     {
       id: 'jardin',
@@ -65,7 +65,7 @@ window.JOURNEY = {
         en: 'Horticulture, agronomy, landscape: the services offer and a calculator of the time to spend in the garden.',
       },
       stack: ['HTML', 'CSS', 'JavaScript'],
-      image: 'assets/jardin.jpg',
+      image: 'assets/jardin.jpg.webp',
     },
     {
       id: 'survie',
@@ -76,7 +76,7 @@ window.JOURNEY = {
       url: HAL ? '../Prototypes/calculateur-survie-alimentaire.html' : null,
       description: { fr: 'Le calculateur de survie alimentaire, repris en jeu.', en: 'The food survival calculator, reworked as a game.' },
       stack: ['HTML', 'CSS', 'JavaScript'],
-      image: 'assets/survie.jpg',
+      image: 'assets/survie.jpg.webp',
     },
     {
       id: 'archive',
@@ -90,7 +90,7 @@ window.JOURNEY = {
         en: 'A shop of rare plants: a seed library, a pharmacopoeia focus, and cuttings kept for gifts and the collection. Neon-lit cabinets, plant sheets, parcels and a herbarium to complete. Prototype, payment not wired yet.',
       },
       stack: ['HTML', 'CSS', 'JavaScript', 'SVG'],
-      image: 'assets/archive.jpg',
+      image: 'assets/archive.jpg.webp',
     },
     {
       id: 'hal',
@@ -104,7 +104,7 @@ window.JOURNEY = {
         en: 'The portfolio\'s local control station: serves the sites, voice, progress reports, tasks handed to Claude.',
       },
       stack: ['Node.js', 'three.js', 'Playwright'],
-      image: 'assets/hal.jpg',
+      image: 'assets/hal.jpg.webp',
     },
     {
       id: 'kairos',
@@ -129,7 +129,7 @@ window.JOURNEY = {
       url: './',
       description: { fr: 'Cette page : le devlog de tous les projets, et le parcours.', en: 'This page: the devlog of every project, and the career path.' },
       stack: ['HTML', 'CSS', 'JavaScript'],
-      image: 'assets/code.jpg',
+      image: 'assets/code.jpg.webp',
     },
     {
       id: 'infra',
@@ -143,7 +143,7 @@ window.JOURNEY = {
         en: 'The portfolio in containers: a single nginx gateway for the gallery, the studio, the code and Jondi.',
       },
       stack: ['Docker', 'nginx'],
-      image: 'assets/infra.jpg',
+      image: 'assets/infra.jpg.webp',
     },
   ],
 
