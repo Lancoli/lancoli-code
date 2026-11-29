@@ -31,10 +31,10 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "1 commit(s) non poussé(s)",
-      "fait": true,
+      "preuve": "3 commit(s) non poussé(s)",
+      "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T05:17:14.396Z"
+      "fait_le": "2026-11-29T06:55:08.948Z"
     },
     {
       "id": "auto-readme",
@@ -50,7 +50,7 @@
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
       "preuve": "5 fichier(s) non commité(s)",
-      "fait": true,
+      "fait": false,
       "auto": true,
       "fait_le": "2026-11-29T05:20:10.520Z"
     },
@@ -101,7 +101,7 @@
     }
   ],
   "etat": {
-    "date": "2026-11-29T05:24:11.218Z",
+    "date": "2026-11-29T08:58:42.484Z",
     "niveau": "N1",
     "prochain": "N2",
     "bloque": [
@@ -111,15 +111,15 @@
     "humain": {},
     "criteres": {
       "git": {
-        "ok": true,
-        "preuve": "propre",
+        "ok": false,
+        "preuve": "5 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
-        "ok": true,
-        "preuve": "Lancoli/lancoli-code.git",
+        "ok": false,
+        "preuve": "3 commit(s) non poussé(s)",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
@@ -244,39 +244,74 @@
         "type": "auto"
       },
       "audience": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": false,
+        "preuve": "js/analytics.js : chargeur prêt, id du site vide",
         "niveau": "N3",
-        "texte": "mesure d'audience respectueuse branchée",
-        "type": "humain"
+        "texte": "mesure d'audience respectueuse branchée (Umami/Plausible, Do Not Track)",
+        "type": "auto"
       },
       "surveillance": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "sonde décrite dans docs/OPERATIONS.md",
         "niveau": "N3",
-        "texte": "on est prévenu si le site tombe",
-        "type": "humain"
+        "texte": "on est prévenu si le site tombe (sonde décrite, /health pour un serveur)",
+        "type": "auto"
       },
       "securite": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "nginx /LancoliCode/ : CSP, HSTS, nosniff, Referrer-Policy · aucune dépendance de production",
         "niveau": "N3",
-        "texte": "en-têtes de sécurité (CSP, HSTS), dépendances sans faille connue",
-        "type": "humain"
+        "texte": "CSP sans unsafe-inline, HSTS, nosniff, Referrer-Policy ; npm audit 0 haute",
+        "type": "auto"
       },
       "rgpd": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "docs/RGPD.md, 0 traqueur tiers sur 6 fichier(s)",
         "niveau": "N3",
-        "texte": "RGPD : consentement, données personnelles listées, droit d’effacement",
-        "type": "humain"
+        "texte": "RGPD : données listées, effacement, 0 traqueur tiers, formulaires liés à la confidentialité",
+        "type": "auto"
       },
       "sauvegarde": {
-        "ok": null,
-        "preuve": "à valider par toi",
+        "ok": true,
+        "preuve": "aucune donnée hors git",
         "niveau": "N3",
-        "texte": "données sauvegardées, restauration testée",
-        "type": "humain"
+        "texte": "données hors git : script de sauvegarde, restauration décrite",
+        "type": "auto"
+      },
+      "tests": {
+        "ok": true,
+        "preuve": "npm test : vert — Tests: 21 total, 21 passed, 0 failed",
+        "niveau": "N3",
+        "texte": "la suite de tests du projet passe",
+        "type": "auto"
+      },
+      "ci": {
+        "ok": null,
+        "preuve": "quality.yml présent ; gh absent, dernier passage non lu",
+        "niveau": "N3",
+        "texte": "GitHub Actions lance les tests à chaque push, dernier passage vert",
+        "type": "auto"
+      },
+      "perf-budget": {
+        "ok": true,
+        "preuve": "mobile : perf 100, accessibilité 100",
+        "niveau": "N3",
+        "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
+        "type": "auto"
+      },
+      "i18n": {
+        "ok": true,
+        "preuve": "48 clés, fr = en",
+        "niveau": "N3",
+        "texte": "textes visiteur en français et en anglais (mêmes clés)",
+        "type": "auto"
+      },
+      "release": {
+        "ok": true,
+        "preuve": "v0.1.0, entrée dans CHANGELOG.md",
+        "niveau": "N3",
+        "texte": "dernière étiquette vX.Y.Z décrite dans CHANGELOG.md",
+        "type": "auto"
       }
     }
   }
