@@ -1,0 +1,21 @@
+{
+ "app": "LancoliCode",
+ "date": "2026-11-29",
+ "mesures": {
+  "fichiers": 1,
+  "lignes": 380,
+  "hexHorsRoot": 0,
+  "couleursDistinctes": 0,
+  "rgbaEnDur": 0,
+  "tailles": 6,
+  "interlettrages": 3,
+  "polygones": 0,
+  "ombres": 3,
+  "transitions": 2,
+  "couches": 1,
+  "arrondis": 0,
+  "survolQuiBouge": 0,
+  "important": 0,
+  "surcouches": 0
+ }
+}

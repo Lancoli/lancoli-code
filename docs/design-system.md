@@ -197,3 +197,17 @@ map, log), layout (page, sections), responsive (`@media`), reduced motion.
    The map scrolls horizontally on narrow screens. The same data feeds the linear log below.
 4. **Languages**: interface text via i18n files (fr/en); content (projects, log) has `{ fr, en }` fields in `journey.js`.
    A new entry gets both languages.
+
+---
+
+## Token scales (design debt repaid)
+
+All values live in `:root` of `css/code.css`; components only use `var(--…)`.
+
+| Family | Tokens |
+|---|---|
+| Font sizes (6) | `--fs-xs` 12 · `--fs-s` 14 · `--fs-m` 18 · `--fs-l` 24 · `--fs-d2` clamp(30–46) · `--fs-d1` clamp(40–92) |
+| Letter-spacing (3) | `--ls-tight` -.02em · `--ls-base` 0 · `--ls-wide` .08em |
+| Radii (2) | `--radius-s` 8px · `--radius-m` 16px (cards, doors, pills) |
+| Transitions (2) | `--t-fast` 160ms · `--t-base` 280ms |
+| Font family | `--sans`, `--mono` |
