@@ -297,22 +297,6 @@ a.card:focus-visible { border-color: var(--accent); outline: 2px solid var(--acc
     color: var(--muted);
 }
 
-/* projects: one row each */
-.projects { list-style: none; margin: 0; padding: 0 }
-.project {
-    display: grid;
-    grid-template-columns: 200px 1fr 170px;
-    gap: 8px 24px;
-    padding: 16px 0;
-    border-bottom: 1px dashed var(--line);
-}
-.project:last-child { border-bottom: 0 }
-.project-name { font-size: var(--fs-m); font-weight: 700; text-decoration: none; letter-spacing: var(--ls-tight) }
-a.project-name:hover, a.project-name:hover .card-go { color: var(--accent) }
-a.project-name:focus-visible { color: var(--accent); outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius-s) }
-.project-desc { margin: 0 }
-.project-meta { margin: 0; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); text-align: right }
-.project .tags { grid-column: 2 / 4; margin: 0; padding: 0 }
 
 /* log */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px }
@@ -379,9 +363,6 @@ a.project-name:focus-visible { color: var(--accent); outline: 2px solid var(--ac
     a.project-card-status { min-height: 44px; padding-block: 0 }
     .nav { gap: 8px 16px; flex-wrap: wrap; justify-content: flex-end }
     .top, .bottom { flex-wrap: wrap }
-    .project { grid-template-columns: 1fr }
-    .project-meta { text-align: left }
-    .project .tags { grid-column: auto }
     .entry { grid-template-columns: 64px 1fr; gap: 4px 12px }
     .entry-text { grid-column: 2 }
     /* the map keeps its natural scale and scrolls sideways: stations stay 44 px wide to tap */
