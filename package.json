@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/smoke.mjs && node tests/content.mjs",
+    "test": "node tests/smoke.mjs && node tests/content.mjs && node tests/units.mjs",
     "test:e2e": "node tests/e2e.mjs"
   }
 }
