@@ -2,16 +2,29 @@
 // Uses Playwright to render a canvas and capture the image
 // Run from LancoliCode/: node tools/generate-og-image-playwright.mjs
 
-// Use Playwright from Hal
-import { chromium } from '../../Hal/node_modules/playwright-core/index.mjs';
+// Playwright is resolved without reaching into a sibling app: the bare `playwright-core` package
+// (this folder's or a parent's node_modules), or the file named by PLAYWRIGHT_CORE_PATH.
+// Needs a browser: the system Edge/Chrome is used (channel), nothing is downloaded.
 import fs from 'fs/promises';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
+
+async function loadChromium() {
+  const target = process.env.PLAYWRIGHT_CORE_PATH
+    ? pathToFileURL(path.resolve(process.env.PLAYWRIGHT_CORE_PATH)).href
+    : 'playwright-core';
+  try {
+    return (await import(target)).chromium;
+  } catch {
+    throw new Error('playwright-core not found: install it (npm i --no-save playwright-core) or set PLAYWRIGHT_CORE_PATH to its index.mjs');
+  }
+}
 
 async function generateOGImage() {
   console.log('🎨 Generating Open Graph image...\n');
 
-  const browser = await chromium.launch({ headless: true });
+  const chromium = await loadChromium();
+  const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' });
   const page = await browser.newPage({
     viewport: { width: 1200, height: 630 }
   });
