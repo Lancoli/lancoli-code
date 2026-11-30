@@ -31,6 +31,8 @@
   "nav.gallery": "Galerie ↗",
   "nav.label": "Autres sites",
   "nav.studio": "Studio ↗",
+  "sequence.error": "Les étapes n’ont pas pu être chargées. Recharge la page pour réessayer.",
+  "noscript.text": "Cette page a besoin de JavaScript pour afficher les projets et le journal.",
   "projects.empty": "Les projets arrivent bientôt.",
   "notfound.back": "Revenir aux projets",
   "notfound.heading": "Rien ici.",

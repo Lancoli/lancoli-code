@@ -123,7 +123,7 @@
   // one file per project that has a sequence (project.sequence = the tool's name)
   function loadSequences() {
     return Promise.all(projects.filter((p) => p.sequence).map((p) => fetch(`data/sequence-${p.sequence}.json`)
-      .then((r) => (r.ok ? r.json() : null)).then((d) => { if (d) sequences[p.id] = d; }).catch(() => {})));
+      .then((r) => (r.ok ? r.json() : null)).then((d) => { sequences[p.id] = d || 'error'; }).catch(() => { sequences[p.id] = 'error'; })));
   }
 
   // ---- 01 the stack: one card per project; while scrolling, each one settles on the previous one
@@ -170,7 +170,8 @@
       right.appendChild(latest);
       f.append(left, right);
       const seq = sequences[p.id];
-      if (seq) f.appendChild(sequence(seq));
+      if (seq === 'error') f.appendChild(el('p', 'empty', t('sequence.error')));
+      else if (seq) f.appendChild(sequence(seq));
       stack.appendChild(f);
     });
     // the cards slide into place as they enter the screen
