@@ -384,6 +384,8 @@ a.project-name:focus-visible { color: var(--accent); outline: 2px solid var(--ac
     .project .tags { grid-column: auto }
     .entry { grid-template-columns: 64px 1fr; gap: 4px 12px }
     .entry-text { grid-column: 2 }
+    /* the map keeps its natural scale and scrolls sideways: stations stay 44 px wide to tap */
+    .map svg { min-width: 1100px }
 }
 
 @media (prefers-reduced-motion: reduce) {
