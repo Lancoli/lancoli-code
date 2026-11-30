@@ -37,7 +37,8 @@ Static site, no build step.
 
 ## Tests
 
-- `npm test`: `tests/smoke.mjs` (page and resources) then `tests/content.mjs` (links, `journey.js` data, i18n keys).
+- `npm test`: `tests/smoke.mjs` (page and resources), `tests/content.mjs` (links, `journey.js` data, i18n keys), then
+  `tests/units.mjs` (`js/i18n.js` functions, script syntax, i18n placeholders).
 - `npm run test:e2e`: `tests/e2e.mjs`, critical path in a browser with the production CSP.
 
 ## Quality
