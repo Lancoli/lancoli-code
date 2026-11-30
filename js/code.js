@@ -254,6 +254,8 @@
       g.addEventListener('focus', show);
       g.addEventListener('pointerleave', () => { bubble.hidden = true; });
       g.addEventListener('blur', () => { bubble.hidden = true; });
+      // Escape closes the bubble without moving the focus (WCAG 1.4.13)
+      g.addEventListener('keydown', (e) => { if (e.key === 'Escape') bubble.hidden = true; });
       const go = () => { filter(s.p.id); $('t-log').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); };
       g.addEventListener('click', go);
       g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });

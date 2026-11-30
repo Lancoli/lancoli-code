@@ -59,6 +59,11 @@ body {
 
 a { color: inherit }
 
+/* skip link: hidden until it takes the keyboard focus */
+.skip { position: absolute; left: 16px; top: 8px; z-index: 3; padding: 8px 16px; border-radius: var(--radius-s); background: var(--ink); color: var(--paper); transform: translateY(-200%) }
+.skip:focus-visible { transform: none; outline: 2px solid var(--accent); outline-offset: 2px }
+main:focus { outline: none }
+
 .page {
     max-width: 1080px;
     margin: 0 auto;
@@ -383,4 +388,7 @@ a.project-name:focus-visible { color: var(--accent); outline: 2px solid var(--ac
 
 @media (prefers-reduced-motion: reduce) {
     .card, .card-go, .chip, .project-card, .door { transition-duration: 0s }
+    .project-card.is-pending { translate: none; scale: 1 }
+    .project-card.is-pending.is-seen .sequence-stage { animation: none; color: var(--ink); background: color-mix(in srgb, var(--c) 14%, transparent); border-color: var(--c) }
+    html { scroll-behavior: auto }
 }

@@ -14,6 +14,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://lancoli.fr/code/">
     <meta property="og:image" content="https://lancoli.fr/code/assets/og-image.png">
+    <meta property="og:locale" content="fr_FR">
+    <link rel="canonical" href="https://lancoli.fr/code/">
 
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lancoli Code","url":"https://lancoli.fr/code/","inLanguage":["fr","en"],"author":{"@type":"Person","name":"Lancoli","jobTitle":"Développeur front-end et UX","address":{"@type":"PostalAddress","addressLocality":"Dijon","addressCountry":"FR"}}}</script>
     <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -22,7 +24,8 @@
 
 <body>
     <!-- Interface text: i18n/fr.json (default) and i18n/en.json, applied by js/i18n.js; the French written here is the no-JS fallback. -->
-    <main class="page">
+    <a class="skip" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
+    <div class="page">
         <header class="top">
             <span class="mark">Lancoli<sup>®</sup> <span class="mark-code">/code</span></span>
             <nav class="nav" aria-label="Other sites" data-i18n-attr="aria-label:nav.label">
@@ -33,6 +36,7 @@
             </nav>
         </header>
 
+        <main id="main" tabindex="-1">
         <!-- Front page: a newspaper page. Two doors: tech teams, and people who have a website to redo. -->
         <section class="front" aria-labelledby="title">
             <div class="masthead">
@@ -87,11 +91,13 @@
             <ol class="log" id="journal"></ol>
         </section>
 
+        </main>
+
         <footer class="bottom">
             <span>Dijon · Paris · Lyon</span>
             <a href="../Lancoli/contact.html" data-i18n="footer.contact">Passer au contact ↗</a>
         </footer>
-    </main>
+    </div>
 
     <script src="js/i18n.js" defer></script>
     <script src="js/journey.js" defer></script>
