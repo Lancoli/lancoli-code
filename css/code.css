@@ -172,6 +172,7 @@ h1 em { color: var(--accent) }
     border-radius: var(--radius-m);
     background: var(--sheet);
     box-shadow: var(--shadow-2);
+    --c-text: color-mix(in oklab, var(--c) 45%, var(--ink));
     scroll-margin-top: 24px;
     transition: var(--t-base);
 }
@@ -179,7 +180,7 @@ h1 em { color: var(--accent) }
 .project-card.is-pending { opacity: 0; translate: 0 48px; scale: .97 }
 .project-card.is-pending.is-seen { opacity: 1; translate: 0 0; scale: 1; transition: var(--t-base) }
 .project-card-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 16px; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted) }
-.project-card-num { color: var(--c); font-size: var(--fs-s) }
+.project-card-num { color: var(--c-text); font-size: var(--fs-s) }
 .project-card-kind { text-transform: uppercase; letter-spacing: var(--ls-wide) }
 .project-card-status { margin-left: auto; text-decoration: none }
 a.project-card-status { color: var(--ink); padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-m); transition: var(--t-fast) }
@@ -194,7 +195,7 @@ a.project-card-status:focus-visible { border-color: var(--c); color: var(--c); o
 .project-card-label:first-child { margin-top: 0 }
 .project-card .tags { margin: 0; padding: 0 }
 .project-card-latest { margin: 0 }
-.project-card-latest time { font-family: var(--mono); font-size: var(--fs-xs); color: var(--c) }
+.project-card-latest time { font-family: var(--mono); font-size: var(--fs-xs); color: var(--c-text) }
 
 /* ---- 02 the metro map ---- */
 .map-frame { position: relative }
