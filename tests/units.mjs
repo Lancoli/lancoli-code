@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lancoli Code unit tests: pure functions of js/i18n.js (t, pick, locale, apply), script syntax, i18n placeholders.
+// Lancoli Code unit tests: pure functions of js/i18n.js (t, pick, locale, apply), script syntax, i18n placeholders, sequence data.
 // No browser: i18n.js runs in a vm sandbox with a minimal DOM. Usage: node tests/units.mjs (exit 0 = pass).
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -107,6 +107,29 @@ test('sitemap.xml is well-formed with a valid lastmod', () => {
   assert(x.includes('<urlset') && x.includes('</urlset>'), 'no urlset');
   for (const m of x.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) assert(!Number.isNaN(Date.parse(m[1])), `bad lastmod ${m[1]}`);
 });
+
+console.log('\n5. Data of the sequences');
+{
+  const journey = {};
+  vm.runInNewContext(read('js/journey.js'), { window: journey, location: { port: '' }, console });
+  const withSeq = (journey.JOURNEY?.projects || []).filter((p) => p.sequence);
+  test('at least one project has a sequence', () => assert(withSeq.length > 0, 'none'));
+  for (const p of withSeq) {
+    const file = `data/sequence-${p.sequence}.json`;
+    test(`${file}: valid, bilingual, ordered stages`, () => {
+      const seq = JSON.parse(read(file));
+      assert(seq.project === p.id, `project is "${seq.project}", expected "${p.id}"`);
+      assert(Array.isArray(seq.stages) && seq.stages.length > 0, 'no stages');
+      let prev = 0;
+      for (const s of seq.stages) {
+        assert(s.fr && s.en, `stage without fr/en: ${JSON.stringify(s)}`);
+        assert(typeof s.at === 'number' && s.at > 0 && s.at <= 1, `bad weight for ${s.en}: ${s.at}`);
+        assert(s.at >= prev, `stages not ordered at ${s.en}`);
+        prev = s.at;
+      }
+    });
+  }
+}
 
 console.log('\n' + '─'.repeat(50));
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
