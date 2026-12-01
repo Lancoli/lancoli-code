@@ -1,18 +1,18 @@
 # Project images
 
-This folder holds the project screenshots shown on the cards. They are generated: `node tools/capture-projects.js`.
+This folder holds the project images shown on the cards, as `<id>.jpg.webp` (the original JPGs are not kept: `node tools/capture-projects.js` regenerates them as `<id>.jpg`, to be converted to WebP).
 
 ## Expected files
 
-- `lancoli.jpg`: Lancoli website
-- `studio.jpg`: Lancoli Studio
-- `jondi.jpg`: Jondi ça bouge
-- `jardin.jpg`: Jardin de demain
-- `survie.jpg`: Food survival
-- `archive.jpg`: Archive Botanique
-- `hal.jpg`: Hal
-- `code.jpg`: Lancoli Code
-- `infra.jpg`: diagram or capture of the infrastructure
+- `lancoli.jpg.webp`: Lancoli website
+- `studio.jpg.webp`: Lancoli Studio
+- `jondi.jpg.webp`: Jondi ça bouge
+- `jardin.jpg.webp`: Jardin de demain
+- `survie.jpg.webp`: Food survival
+- `archive.jpg.webp`: Archive Botanique
+- `hal.jpg.webp`: Hal
+- `code.jpg.webp`: Lancoli Code
+- `infra.jpg.webp`: diagram or capture of the infrastructure
 
 ## Recommended format
 
