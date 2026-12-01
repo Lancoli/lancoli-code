@@ -239,7 +239,7 @@
     bubble.hidden = true;
     stations.forEach((s) => {
       const g = svgEl('g', { class: 'map-station', tabindex: '0', role: 'button', 'aria-label': `${pick(s.p.name)}, ${short(s.date)} : ${s.texts.join(' ')}` });
-      g.append(svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 22, class: 'map-target' }), svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 6.5, stroke: colorOf(s.p), class: 'map-dot' }));
+      g.append(svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 24, class: 'map-target' }), svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 6.5, stroke: colorOf(s.p), class: 'map-dot' }));
       const show = () => {
         bubble.replaceChildren(el('span', 'bubble-head', `${pick(s.p.name)} · ${short(s.date)}`), ...s.texts.map((x) => el('span', 'bubble-text', x)));
         bubble.style.setProperty('--c', colorOf(s.p));
