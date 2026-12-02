@@ -217,7 +217,7 @@
       const own = entriesOf(p.id);
       const xa = x(own.at(-1).date), xb = x(own[0].date);
       svg.append(svgEl('line', { x1: xa - 14, x2: xb + 14, y1: y(i), y2: y(i), stroke: colorOf(p), class: 'map-line' }));
-      const name = svgEl('text', { x: G - 30, y: y(i) + 5, class: 'map-name', fill: colorOf(p) });
+      const name = svgEl('text', { x: G - 30, y: y(i) + 5, class: 'map-name', style: `--c:${colorOf(p)}` });
       name.textContent = pick(p.name);
       svg.append(name);
       const perDay = {};
