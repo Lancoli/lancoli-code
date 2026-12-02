@@ -1,13 +1,13 @@
 {
  "app": "LancoliCode",
- "date": "2026-11-29",
+ "date": "2026-12-02",
  "mesures": {
   "fichiers": 1,
-  "lignes": 380,
+  "lignes": 376,
   "hexHorsRoot": 0,
   "couleursDistinctes": 0,
   "rgbaEnDur": 0,
-  "tailles": 6,
+  "tailles": 0,
   "interlettrages": 3,
   "polygones": 0,
   "ombres": 3,
