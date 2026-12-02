@@ -73,7 +73,7 @@ window.JOURNEY = {
       answers: { fr: 'Un calculateur de survie alimentaire, rendu jouable.', en: 'A food survival calculator, made playable.' },
       color: '#c49a1a',
       name: { fr: 'Survie alimentaire', en: 'Food survival' },
-      url: HAL ? '../Prototypes/calculateur-survie-alimentaire.html' : null,
+      url: HAL ? '../JardinDeDemain/calculateur-survie-alimentaire.html' : null,
       description: { fr: 'Le calculateur de survie alimentaire, repris en jeu.', en: 'The food survival calculator, reworked as a game.' },
       stack: ['HTML', 'CSS', 'JavaScript'],
       image: 'assets/survie.jpg.webp',

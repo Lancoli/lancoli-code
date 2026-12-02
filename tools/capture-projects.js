@@ -18,7 +18,7 @@ const captures = [
   { name: 'studio', url: 'http://localhost:4101/LancoliStudio/', viewport: { width: 1600, height: 900 } },
   { name: 'jondi', url: 'http://localhost:4021/', viewport: { width: 1600, height: 900 } },
   { name: 'jardin', url: 'http://localhost:4101/JardinDeDemain/temps-au-jardin.html', viewport: { width: 1600, height: 900 } },
-  { name: 'survie', url: 'http://localhost:4101/Prototypes/calculateur-survie-alimentaire.html', viewport: { width: 1600, height: 900 } },
+  { name: 'survie', url: 'http://localhost:4101/JardinDeDemain/calculateur-survie-alimentaire.html', viewport: { width: 1600, height: 900 } },
   { name: 'archive', url: 'http://localhost:4101/ArchiveBotanique/', viewport: { width: 1600, height: 900 } },
   { name: 'hal', url: 'http://localhost:4100/', viewport: { width: 1600, height: 900 }, hide: '.alerts, .notice' },
   { name: 'code', url: 'http://localhost:4101/LancoliCode/', viewport: { width: 1600, height: 900 } },
