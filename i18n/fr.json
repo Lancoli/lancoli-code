@@ -25,7 +25,7 @@
   "map.aria": "Carte des projets : {lines} lignes, {steps} avancées. Le détail est dans le journal plus bas.",
   "map.empty": "La carte se dessine avec le journal.",
   "map.intro": "Une ligne par projet, une station par avancée. Les correspondances : les jours où plusieurs projets ont bougé ensemble.",
-  "meta.description": "Lancoli côté code : des outils qui règlent un vrai problème. Pour chaque projet, le problème résolu, comment il est fait, et le journal de bord.",
+  "meta.description": "Lancoli côté code : expérience utilisateur, design et développement front. Chaque projet, à quoi il sert, comment il est fait, et le journal de bord.",
   "meta.title": "Lancoli Code — projets et journal de bord",
   "nav.contact": "Contact ↗",
   "nav.gallery": "Galerie ↗",

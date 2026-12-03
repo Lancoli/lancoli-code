@@ -25,7 +25,7 @@
   "map.aria": "Project map: {lines} lines, {steps} steps. The detail is in the log below.",
   "map.empty": "The map draws itself from the log.",
   "map.intro": "One line per project, one station per step. The interchanges: days when several projects moved together.",
-  "meta.description": "Lancoli on the code side: tools that solve a real problem. For each project, the problem solved, how it is built, and the logbook.",
+  "meta.description": "Lancoli on the code side: user experience, design and front-end development. Each project, what it is for, how it is built, and the logbook.",
   "meta.title": "Lancoli Code — projects and logbook",
   "nav.contact": "Contact ↗",
   "nav.gallery": "Gallery ↗",
