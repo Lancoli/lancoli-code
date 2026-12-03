@@ -130,7 +130,7 @@
   function renderStack() {
     const stack = $('projects');
     stack.replaceChildren();
-    if (!projects.length) return empty(stack, t('projects.empty'));
+    if (!projects.length) return empty(stack, t(window.JOURNEY ? 'projects.empty' : 'projects.error'));
     projects.forEach((p, i) => {
       const f = el('article', 'project-card');
       f.id = `project-${p.id}`;

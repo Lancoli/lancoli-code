@@ -33,6 +33,7 @@
   "nav.studio": "Studio ↗",
   "sequence.error": "Les étapes n’ont pas pu être chargées. Recharge la page pour réessayer.",
   "noscript.text": "Cette page a besoin de JavaScript pour afficher les projets et le journal.",
+  "projects.error": "Les projets n’ont pas pu être chargés. Recharge la page pour réessayer.",
   "projects.empty": "Les projets arrivent bientôt.",
   "notfound.back": "Revenir aux projets",
   "notfound.heading": "Rien ici.",
