@@ -65,6 +65,15 @@ test('log entries: valid date, known project, bilingual text', () => {
     assert(isBilingual(e.text), `${e.date}/${e.project}: text must be { fr, en }`);
   }
 });
+test('every project has a stack array of strings, and a url when given is a string', () => {
+  for (const p of J.projects) {
+    if (p.url != null) assert(typeof p.url === 'string' && p.url.trim(), `${p.id}: bad url`);
+    assert(Array.isArray(p.stack) && p.stack.every((s) => typeof s === 'string' && s.trim()), `${p.id}: bad stack`);
+  }
+});
+test('absolute project urls use https', () => {
+  for (const p of J.projects) if (p.url && /^[a-z]+:/i.test(p.url)) assert(p.url.startsWith('https://'), `${p.id}: ${p.url}`);
+});
 test('log is sorted most recent first', () => {
   for (let i = 1; i < J.log.length; i++) assert(J.log[i - 1].date >= J.log[i].date, `order broken at ${J.log[i].date}`);
 });
