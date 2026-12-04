@@ -31,10 +31,7 @@
   "nav.gallery": "Gallery ↗",
   "nav.label": "Other sites",
   "nav.studio": "Studio ↗",
-  "sequence.error": "The stages could not be loaded. Reload the page to try again.",
   "noscript.text": "This page needs JavaScript to show the projects and the log.",
-  "projects.error": "The projects could not be loaded. Reload the page to try again.",
-  "projects.empty": "Projects are coming soon.",
   "notfound.back": "Back to the projects",
   "notfound.heading": "Nothing here.",
   "notfound.text": "This page does not exist or has moved.",
@@ -48,8 +45,11 @@
   "project.no_entry": "No entry yet.",
   "project.open": "Open ↗",
   "project.under_the_hood": "Under the hood",
+  "projects.empty": "Projects are coming soon.",
+  "projects.error": "The projects could not be loaded. Reload the page to try again.",
   "section.brief": "At a glance",
   "section.log": "Log",
   "section.map": "The map",
-  "section.projects": "Projects"
+  "section.projects": "Projects",
+  "sequence.error": "The stages could not be loaded. Reload the page to try again."
 }

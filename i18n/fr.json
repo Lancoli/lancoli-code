@@ -31,10 +31,7 @@
   "nav.gallery": "Galerie ↗",
   "nav.label": "Autres sites",
   "nav.studio": "Studio ↗",
-  "sequence.error": "Les étapes n’ont pas pu être chargées. Recharge la page pour réessayer.",
   "noscript.text": "Cette page a besoin de JavaScript pour afficher les projets et le journal.",
-  "projects.error": "Les projets n’ont pas pu être chargés. Recharge la page pour réessayer.",
-  "projects.empty": "Les projets arrivent bientôt.",
   "notfound.back": "Revenir aux projets",
   "notfound.heading": "Rien ici.",
   "notfound.text": "Cette page n’existe pas ou a changé d’adresse.",
@@ -48,8 +45,11 @@
   "project.no_entry": "Pas encore d'entrée.",
   "project.open": "Ouvrir ↗",
   "project.under_the_hood": "Sous le capot",
+  "projects.empty": "Les projets arrivent bientôt.",
+  "projects.error": "Les projets n’ont pas pu être chargés. Recharge la page pour réessayer.",
   "section.brief": "En bref",
   "section.log": "Journal",
   "section.map": "La carte",
-  "section.projects": "Projets"
+  "section.projects": "Projets",
+  "sequence.error": "Les étapes n’ont pas pu être chargées. Recharge la page pour réessayer."
 }
