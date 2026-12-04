@@ -132,5 +132,17 @@ console.log('\n5. Data of the sequences');
 }
 
 console.log('\n' + '─'.repeat(50));
+// WCAG AA: text tokens (hex) keep >= 4.5:1 against the sheet, in light and dark themes.
+test('a11y: text tokens hold AA contrast on the sheet', () => {
+  const css = read('css/code.css');
+  const lum = (h) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  const blocks = [css.slice(css.indexOf(':root')), css.slice(css.indexOf('prefers-color-scheme: dark'))];
+  for (const [i, b] of blocks.entries()) {
+    const v = (n) => b.match(new RegExp(`--${n}:\\s*(#[0-9a-fA-F]{6})`))?.[1];
+    for (const n of ['ink', 'muted']) assert(ratio(v(n), v('sheet')) >= 4.5, `--${n} below 4.5:1 (${i ? 'dark' : 'light'})`);
+  }
+});
+
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
