@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// Lancoli Code: 404 page links, robots/sitemap coherence, valid JSON files (data/, i18n/, jalons.json), absolute links.
+// No browser. Usage: node tests/pages.mjs (exit 0 = pass).
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
+let passed = 0, failed = 0;
+function test(name, fn) {
+  try { fn(); passed++; console.log(`✓ ${name}`); }
+  catch (e) { failed++; console.error(`✗ ${name}: ${e.message}`); }
+}
+function assert(c, m) { if (!c) throw new Error(m); }
+const localRefs = (html) => [...new Set([...html.matchAll(/\b(?:src|href)="([^"#?]+)(?:[?#][^"]*)?"/g)].map((m) => m[1]))]
+  .filter((r) => !/^(https?:|mailto:|tel:|data:|\/\/)/.test(r) && !r.startsWith('../'));
+
+console.log('\n1. Local links of 404.html');
+for (const ref of localRefs(read('404.html'))) {
+  // 404.html is served from any depth, so its links are absolute: /LancoliCode/ is the app folder.
+  const rel = ref.replace(/^\/LancoliCode\/?/, '');
+  test(`link ${ref}`, () => assert(existsSync(join(ROOT, rel)), `not found: ${ref}`));
+}
+
+console.log('\n2. robots.txt and sitemap.xml');
+const robots = read('robots.txt');
+const sitemap = read('sitemap.xml');
+test('robots.txt points to the sitemap', () => {
+  const m = robots.match(/^Sitemap:\s*(\S+)/m);
+  assert(m, 'no Sitemap line');
+  assert(m[1].startsWith('https://') && m[1].endsWith('/sitemap.xml'), `odd sitemap url ${m[1]}`);
+});
+test('sitemap urls are https and unique', () => {
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert(locs.length > 0, 'no <loc>');
+  assert(locs.every((l) => l.startsWith('https://')), 'non-https url');
+  assert(new Set(locs).size === locs.length, 'duplicate url');
+});
+
+console.log('\n3. JSON files');
+const jsonFiles = [
+  ...readdirSync(join(ROOT, 'data')).filter((f) => f.endsWith('.json')).map((f) => `data/${f}`),
+  ...readdirSync(join(ROOT, 'i18n')).filter((f) => f.endsWith('.json')).map((f) => `i18n/${f}`),
+  'jalons.json', 'package.json',
+];
+for (const f of jsonFiles) test(`${f} is valid JSON`, () => { JSON.parse(read(f)); });
+test('dictionaries hold only strings', () => {
+  for (const f of ['i18n/fr.json', 'i18n/en.json']) {
+    for (const [k, v] of Object.entries(JSON.parse(read(f)))) assert(typeof v === 'string', `${f}: ${k} is not a string`);
+  }
+});
+test('jalons.json has a project, a goal and targets', () => {
+  const j = JSON.parse(read('jalons.json'));
+  assert(j.projet && j.but, 'missing projet/but');
+  assert(Array.isArray(j.cibles) && j.cibles.length > 0, 'no cibles');
+  assert(j.cibles.every((c) => c.id && c.niveau), 'cible without id or niveau');
+});
+test('jalons.json test file exists', () => {
+  const j = JSON.parse(read('jalons.json'));
+  if (j.test) assert(existsSync(join(ROOT, j.test)), `not found: ${j.test}`);
+});
+
+console.log('\n4. index.html');
+const index = read('index.html');
+test('declares a language, a viewport and one h1', () => {
+  assert(/<html[^>]*\blang="/.test(index), 'no lang on <html>');
+  assert(/name="viewport"/.test(index), 'no viewport');
+  assert((index.match(/<h1[\s>]/g) || []).length === 1, 'expected exactly one <h1>');
+});
+test('every <img> has an alt attribute', () => {
+  const bad = (index.match(/<img\b[^>]*>/g) || []).filter((t) => !/\balt=/.test(t));
+  assert(bad.length === 0, `${bad.length} image(s) without alt`);
+});
+test('target="_blank" links carry rel noopener', () => {
+  const bad = (index.match(/<a\b[^>]*target="_blank"[^>]*>/g) || []).filter((t) => !/rel="[^"]*noopener/.test(t));
+  assert(bad.length === 0, `${bad.length} link(s) without rel=noopener`);
+});
+
+console.log('\n' + '─'.repeat(50));
+console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
