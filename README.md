@@ -22,9 +22,9 @@ Static site, no build step.
 
 - Projects and log entries: `js/journey.js`, each text as `{ fr, en }`.
 - Interface text: `i18n/fr.json` and `i18n/en.json` (same keys in both).
-- Project screenshots: `node tools/capture-projects.js` writes `assets/<id>.jpg` (HAL must be serving the sites on
-  port 4101, Jondi on 4021). The `.webp` copies next to them are made by `node tools/images.mjs webp LancoliCode`
-  from the portfolio root.
+- Project screenshots: only `assets/<id>.jpg.webp` is kept (the original JPGs are not versioned). To regenerate:
+  `node tools/capture-projects.js` writes `assets/<id>.jpg` (the whole portfolio must be running: sites on port 4101,
+  HAL on 4100, Jondi on 4021), then `node tools/images.mjs webp LancoliCode` from the portfolio root makes the `.webp`.
 - Mastering sequence shown on the Studio card: `node tools/sequence.mjs` rebuilds `data/sequence-mastering.json` from
   the Lancoli Studio code (`--check` to verify only).
 - Open Graph image: `node tools/generate-og-image-playwright.mjs` writes `assets/og-image.png`.
@@ -32,13 +32,15 @@ Static site, no build step.
 ## Structure
 
 - `index.html` (the page), `404.html`, `robots.txt`, `sitemap.xml`
+- `README.md`, `CLAUDE.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE`, `package.json`, `jalons.json`, `.github/workflows/`
 - `css/code.css`, `js/` (`code.js` page, `journey.js` content, `i18n.js`, `analytics.js`), `i18n/`, `data/`, `assets/`
 - `tests/`, `tools/`, `docs/` (product, operations, privacy, design system), `retours/` (feedback widget, shared copy)
 
 ## Tests
 
 - `npm test`: `tests/smoke.mjs` (page and resources), `tests/content.mjs` (links, `journey.js` data, i18n keys), then
-  `tests/units.mjs` (`js/i18n.js` functions, script syntax, i18n placeholders, sequence data).
+  `tests/units.mjs` (`js/i18n.js` functions, script syntax, i18n placeholders, sequence data), then `tests/pages.mjs`
+  (404 links, robots/sitemap, valid JSON files, unique ids, i18n keys called from JS).
 - `npm run test:e2e`: `tests/e2e.mjs`, critical path in a browser with the production CSP.
 
 ## Quality
