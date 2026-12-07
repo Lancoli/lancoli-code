@@ -20,3 +20,9 @@
 - The site holds no data: everything is in the git repository (GitHub, private). Restore = clone and serve.
 - Data outside the repository: the Umami database, backed up with the Studio's (`pg_dump` of the `umami-db`
   container). Restore to be tested once, then validated in HAL.
+
+## Secrets — key to regenerate before N2
+- The Supabase key of the feedback widget was once tracked in `retours/retours-config.js` (commit 6114f0b). The file
+  has not been tracked since: it is ignored (`.gitignore`, `retours-config.js`) and only exists as a local copy.
+- Published history is not rewritten. The owner must **regenerate that key in Supabase before N2** (public
+  repository), then put the new one only in the ignored local file. The value is written nowhere in this repo.
