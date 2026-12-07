@@ -78,5 +78,21 @@ test('target="_blank" links carry rel noopener', () => {
 });
 
 console.log('\n' + '─'.repeat(50));
+test('ids in index.html are unique', () => {
+  const ids = [...read('index.html').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
+  assert(dup.length === 0, `duplicate id: ${[...new Set(dup)].join(', ')}`);
+});
+test("keys called as t('...') in js/ exist in fr.json and en.json", () => {
+  const fr = JSON.parse(read('i18n/fr.json')), en = JSON.parse(read('i18n/en.json'));
+  const keys = new Set();
+  for (const f of readdirSync(join(ROOT, 'js')).filter((n) => n.endsWith('.js'))) {
+    for (const m of read(`js/${f}`).replace(/^\s*\/\/.*$/gm, '').matchAll(/\bt\('([a-z0-9_.-]+)'/gi)) keys.add(m[1]);
+  }
+  assert(keys.size > 0, 'no t() call found');
+  const missing = [...keys].filter((k) => !(k in fr) || !(k in en));
+  assert(missing.length === 0, `missing: ${missing.join(', ')}`);
+});
+
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
