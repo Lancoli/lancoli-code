@@ -94,5 +94,13 @@ test("keys called as t('...') in js/ exist in fr.json and en.json", () => {
   assert(missing.length === 0, `missing: ${missing.join(', ')}`);
 });
 
+// Script order: code.js reads window.i18n and window.JOURNEY at load, so both must come first.
+test('i18n.js and journey.js load before code.js', () => {
+  const order = [...read('index.html').matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
+  const at = (f) => order.indexOf(f);
+  assert(at('js/i18n.js') !== -1 && at('js/journey.js') !== -1 && at('js/code.js') !== -1, 'a script is missing from index.html');
+  assert(at('js/i18n.js') < at('js/code.js') && at('js/journey.js') < at('js/code.js'), 'wrong script order');
+});
+
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

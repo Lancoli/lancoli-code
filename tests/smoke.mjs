@@ -23,7 +23,7 @@ const PAGES = [
 
 const RESOURCES = [
   { type: 'CSS', paths: ['css/code.css'] },
-  { type: 'JS', paths: ['js/code.js', 'js/journey.js', 'js/i18n.js'] },
+  { type: 'JS', paths: ['js/code.js', 'js/journey.js', 'js/i18n.js', 'js/analytics.js'] },
   { type: 'i18n', paths: ['i18n/fr.json', 'i18n/en.json'] }
 ];
 
