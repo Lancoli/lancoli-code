@@ -94,6 +94,12 @@ test("keys called as t('...') in js/ exist in fr.json and en.json", () => {
   assert(missing.length === 0, `missing: ${missing.join(', ')}`);
 });
 
+test('fr.json and en.json hold exactly the same keys', () => {
+  const fr = Object.keys(JSON.parse(read('i18n/fr.json'))), en = Object.keys(JSON.parse(read('i18n/en.json')));
+  const diff = [...fr.filter((k) => !en.includes(k)), ...en.filter((k) => !fr.includes(k))];
+  assert(diff.length === 0, `not in both: ${diff.join(', ')}`);
+});
+
 // Script order: code.js reads window.i18n and window.JOURNEY at load, so both must come first.
 test('i18n.js and journey.js load before code.js', () => {
   const order = [...read('index.html').matchAll(/<script[^>]+src="([^"]+)"/g)].map((m) => m[1]);
