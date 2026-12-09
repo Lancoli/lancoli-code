@@ -34,7 +34,7 @@ Static site, no build step.
 - `index.html` (the page), `404.html`, `robots.txt`, `sitemap.xml`
 - `README.md`, `CLAUDE.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE`, `package.json`, `jalons.json`, `.github/workflows/`
 - `css/code.css`, `js/` (`code.js` page, `journey.js` content, `i18n.js`, `analytics.js`), `i18n/`, `data/`, `assets/`
-- `tests/`, `tools/`, `docs/` (product, operations, privacy, design system), `retours/` (feedback widget, shared copy)
+- `tests/` (`smoke`, `content`, `units`, `pages`, `e2e`), `tools/` (`capture-projects.js`, `sequence.mjs`, `generate-og-image-playwright.mjs`), `docs/` (product, operations, privacy, design system), `retours/` (feedback widget, shared copy)
 
 ## Tests
 

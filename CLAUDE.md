@@ -14,4 +14,4 @@ Shared rules: [../CLAUDE.md](../CLAUDE.md).
 
 ## Check
 
-`node tools/jalons.mjs LancoliCode` · `lancer liens LancoliCode` (from the root).
+`npm test` (here; `npm run test:e2e` for the browser path) · `node tools/jalons.mjs LancoliCode` · `lancer liens LancoliCode` (from the root).
