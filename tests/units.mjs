@@ -16,12 +16,12 @@ function test(name, fn) {
 function assert(c, m) { if (!c) throw new Error(m); }
 
 // Loads i18n.js with a fake page; the dictionary is injected through a stubbed fetch.
-async function loadI18n({ search = '', saved = null, dict = {}, els = [] } = {}) {
+async function loadI18n({ search = '', saved = null, dict = {}, els = [], fetchImpl = null } = {}) {
   const warns = [];
   const sandbox = {
     location: { search },
     localStorage: { getItem: () => saved, setItem(k, v) { saved = v; } },
-    fetch: async () => ({ ok: true, json: async () => dict }),
+    fetch: fetchImpl || (async () => ({ ok: true, json: async () => dict })),
     console: { warn: (m) => warns.push(m) },
     URLSearchParams,
     CustomEvent: class { constructor(type, init) { this.type = type; this.detail = init?.detail; } },
@@ -34,7 +34,7 @@ async function loadI18n({ search = '', saved = null, dict = {}, els = [] } = {})
   sandbox.window = sandbox;
   vm.runInNewContext(read('js/i18n.js'), sandbox);
   await sandbox.i18n.ready;
-  return { i18n: sandbox.i18n, warns, doc: sandbox.document };
+  return { i18n: sandbox.i18n, warns, doc: sandbox.document, store: () => saved };
 }
 
 console.log('\n1. i18n.t');
@@ -83,6 +83,24 @@ console.log('\n3. i18n.apply');
     assert(!('title' in attr.attrs), 'missing key applied');
   });
   test('sets <html lang>', () => assert(doc.documentElement.lang === 'fr', 'lang not set'));
+}
+
+console.log('\n3b. i18n.set and failed dictionaries');
+{
+  const dicts = { fr: { k: 'bonjour' }, en: { k: 'hello' } };
+  const byUrl = async (url) => ({ ok: true, json: async () => dicts[/(fr|en)\.json/.exec(url)[1]] });
+  const page = await loadI18n({ fetchImpl: byUrl });
+  await page.i18n.set('en');
+  test('set switches language, dictionary and saved choice', () => {
+    assert(page.i18n.lang === 'en' && page.i18n.t('k') === 'hello', 'not switched');
+    assert(page.store() === 'en', 'choice not saved');
+  });
+  await page.i18n.set('de');
+  test('set ignores an unsupported language', () => assert(page.i18n.lang === 'en', 'changed to de'));
+  const down = await loadI18n({ search: '?lang=en', fetchImpl: async (url) => (url.includes('en.json') ? { ok: false } : byUrl(url)) });
+  test('a failed English dictionary falls back to French', () => assert(down.i18n.t('k') === 'bonjour', down.i18n.t('k')));
+  const offline = await loadI18n({ fetchImpl: async () => { throw new Error('offline'); } });
+  test('no dictionary at all: t() returns the key', () => assert(offline.i18n.t('k') === 'k', 'not the key'));
 }
 
 console.log('\n4. Dictionaries and scripts');
