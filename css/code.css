@@ -203,12 +203,12 @@ a.project-card-status:focus-visible { border-color: var(--c); color: var(--c-tex
 .map svg { display: block; width: 100%; min-width: 1100px; height: auto; font-family: var(--mono) }
 .map-month { stroke: var(--line); stroke-dasharray: 3 5 }
 .map-month-name { fill: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--ls-wide) }
-.map-line { stroke-width: 8; stroke-linecap: round }
+.map-line { stroke: color-mix(in oklab, var(--c) 70%, var(--ink)); stroke-width: 8; stroke-linecap: round }  /* graphic: darkened for 3:1 non-text contrast (WCAG 1.4.11) */
 .map-name { font-size: var(--fs-s); font-weight: 700; text-anchor: end; fill: color-mix(in oklab, var(--c) 45%, var(--ink)) }  /* text: project colour darkened for AA contrast, never the raw colour */
 .map-interchange { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5 }
 .map-station { cursor: pointer; outline: none }
 .map-target { fill: transparent }
-.map-dot { fill: var(--sheet); stroke-width: 3.5; transition: var(--t-fast) }
+.map-dot { fill: var(--sheet); stroke: color-mix(in oklab, var(--c) 70%, var(--ink)); stroke-width: 3.5; transition: var(--t-fast) }
 .map-station:hover .map-dot, .map-station:focus-visible .map-dot { fill: var(--ink) }
 .map-station:focus-visible .map-target { stroke: var(--accent); stroke-width: 2 }
 .station-bubble {

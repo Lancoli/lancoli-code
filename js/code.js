@@ -191,7 +191,7 @@
     frame.replaceChildren();
     const lines = projects.filter((p) => entriesOf(p.id).length)
       .sort((a, b) => (entriesOf(a.id).at(-1).date < entriesOf(b.id).at(-1).date ? -1 : 1));
-    if (!lines.length) return empty(frame, t('map.empty'));
+    if (!lines.length) return empty(frame, t(window.JOURNEY ? 'map.empty' : 'projects.error'));
     const dates = log.map((j) => day(j.date).getTime());
     const t0 = Math.min(...dates), t1 = Math.max(...dates);
     const W = 1100, G = 170, D = 40, H0 = 46, STEP = 46;
@@ -216,7 +216,7 @@
     lines.forEach((p, i) => {
       const own = entriesOf(p.id);
       const xa = x(own.at(-1).date), xb = x(own[0].date);
-      svg.append(svgEl('line', { x1: xa - 14, x2: xb + 14, y1: y(i), y2: y(i), stroke: colorOf(p), class: 'map-line' }));
+      svg.append(svgEl('line', { x1: xa - 14, x2: xb + 14, y1: y(i), y2: y(i), style: `--c:${colorOf(p)}`, class: 'map-line' }));
       const name = svgEl('text', { x: G - 30, y: y(i) + 5, class: 'map-name', style: `--c:${colorOf(p)}` });
       name.textContent = pick(p.name);
       svg.append(name);
@@ -239,7 +239,7 @@
     bubble.hidden = true;
     stations.forEach((s) => {
       const g = svgEl('g', { class: 'map-station', tabindex: '0', role: 'button', 'aria-label': `${pick(s.p.name)}, ${short(s.date)} : ${s.texts.join(' ')}` });
-      g.append(svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 24, class: 'map-target' }), svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 6.5, stroke: colorOf(s.p), class: 'map-dot' }));
+      g.append(svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 24, class: 'map-target' }), svgEl('circle', { cx: x(s.date), cy: y(s.i), r: 6.5, style: `--c:${colorOf(s.p)}`, class: 'map-dot' }));
       const show = () => {
         bubble.replaceChildren(el('span', 'bubble-head', `${pick(s.p.name)} · ${short(s.date)}`), ...s.texts.map((x) => el('span', 'bubble-text', x)));
         bubble.style.setProperty('--c', colorOf(s.p));
@@ -273,7 +273,7 @@
   function renderLog() {
     list.textContent = '';
     const rows = log.filter((j) => !current || j.project === current);
-    if (!rows.length) return empty(list, t('log.empty'));
+    if (!rows.length) return empty(list, t(window.JOURNEY ? 'log.empty' : 'projects.error'));
     rows.forEach((j) => {
       const li = el('li', 'entry');
       li.style.setProperty('--c', colorOf(byId[j.project]));
