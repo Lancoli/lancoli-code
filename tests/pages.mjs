@@ -108,5 +108,31 @@ test('i18n.js and journey.js load before code.js', () => {
   assert(at('js/i18n.js') < at('js/code.js') && at('js/journey.js') < at('js/code.js'), 'wrong script order');
 });
 
+console.log('\n4. Basic SEO (index.html, 404.html)');
+for (const page of ['index.html', '404.html']) {
+  const html = read(page);
+  test(`${page}: lang, title <= 60, description <= 155, one h1, og:image, img alt`, () => {
+    assert(/<html lang="[a-z]{2}"/.test(html), 'no lang');
+    const title = html.match(/<title[^>]*>([^<]+)<\/title>/)?.[1] ?? '';
+    assert(title && title.length <= 60, `title length ${title.length}`);
+    const desc = html.match(/name="description" content="([^"]*)"/)?.[1] ?? '';
+    assert(desc && desc.length <= 155, `description length ${desc.length}`);
+    assert((html.match(/<h1\b/g) || []).length === 1, 'need exactly one h1');
+    assert(/property="og:image"/.test(html), 'no og:image');
+    assert(!/<img\b(?![^>]*\balt=)/.test(html), 'img without alt');
+  });
+}
+test('index.html: og:title and og:description', () => {
+  const html = read('index.html');
+  assert(/property="og:title"/.test(html) && /property="og:description"/.test(html), 'og tags missing');
+});
+test('i18n meta.title <= 60 and meta.description <= 155 in both languages', () => {
+  for (const l of ['fr', 'en']) {
+    const j = JSON.parse(read(`i18n/${l}.json`));
+    assert(j['meta.title'].length <= 60, `${l} title`);
+    assert(j['meta.description'].length <= 155, `${l} description`);
+  }
+});
+
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
