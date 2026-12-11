@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// Lancoli Code helper tests: pure helpers of js/code.js (day, short, isExternal) and metro-map data of journey.js.
+// code.js is an IIFE tied to the DOM: the helpers are cut out of the source and run in a vm sandbox.
+// Usage: node tests/helpers.mjs (exit 0 = pass).
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (p) => readFileSync(join(ROOT, p), 'utf-8');
+let passed = 0, failed = 0;
+function test(name, fn) {
+  try { fn(); passed++; console.log(`✓ ${name}`); }
+  catch (e) { failed++; console.error(`✗ ${name}: ${e.message}`); }
+}
+function assert(c, m) { if (!c) throw new Error(m); }
+
+const src = read('js/code.js');
+function cut(re, what) {
+  const m = src.match(re);
+  if (!m) throw new Error(`${what} not found in js/code.js`);
+  return m[0];
+}
+const code = [
+  cut(/const day = [^\n]*\n/, 'day'),
+  cut(/function short\(iso\) \{[\s\S]*?\n  \}\n/, 'short'),
+  cut(/function isExternal\(url\) \{[\s\S]*?\n  \}\n/, 'isExternal'),
+].join('\n');
+
+function sandbox(lang = 'en-GB', href = 'https://lancoli.fr/code/') {
+  const u = new URL(href);
+  const s = { i18n: { locale: () => lang }, location: { href, origin: u.origin }, URL, Date, isNaN };
+  vm.runInNewContext(`${code}\nthis.short = short; this.isExternal = isExternal;`, s);
+  return s;
+}
+
+console.log('\n1. short(iso)');
+test('formats a date with the page locale', () => {
+  const s = sandbox('en-GB');
+  assert(/^23 Oct$/.test(s.short('2026-10-23')), s.short('2026-10-23'));
+});
+test('French locale gives a French month', () => {
+  const s = sandbox('fr-FR');
+  assert(/^23 oct/.test(s.short('2026-10-23')), s.short('2026-10-23'));
+});
+test('an invalid date is returned as written', () => assert(sandbox().short('not-a-date') === 'not-a-date', 'changed'));
+
+console.log('\n2. isExternal(url)');
+test('same origin is internal', () => assert(sandbox().isExternal('https://lancoli.fr/x') === false, 'external'));
+test('relative portfolio path is internal', () => assert(sandbox().isExternal('../Lancoli/') === false, 'external'));
+test('another origin is external', () => assert(sandbox().isExternal('https://github.com/x') === true, 'internal'));
+test('an unparsable url is not external', () => assert(sandbox().isExternal('http://[') === false, 'external'));
+
+console.log('\n3. Metro map data');
+const J = {};
+vm.runInNewContext(read('js/journey.js'), { location: { port: '' }, window: J });
+const projects = J.JOURNEY.projects;
+test('every project has a unique id and a hex colour', () => {
+  const ids = new Set();
+  for (const p of projects) {
+    assert(!ids.has(p.id), `duplicate id ${p.id}`);
+    ids.add(p.id);
+    assert(/^#[0-9a-f]{6}$/i.test(p.color), `${p.id}: bad colour ${p.color}`);
+  }
+});
+test('every project has a bilingual kind and answer', () => {
+  for (const p of projects) for (const f of ['kind', 'answers']) {
+    assert(p[f]?.fr && p[f]?.en, `${p.id}: ${f} not bilingual`);
+  }
+});
+test('every project has a name and a bilingual description', () => {
+  for (const p of projects) assert(p.name && p.description?.fr && p.description?.en, `${p.id}: incomplete`);
+});
+
+console.log('\n' + '─'.repeat(50));
+console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);
