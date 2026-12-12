@@ -27,8 +27,11 @@
     return ul;
   }
 
-  function empty(target, text) {
-    target.appendChild(el('p', 'empty', text));
+  // Empty or error state: an error is announced to screen readers (role="alert").
+  function empty(target, text, isError) {
+    const p = el('p', 'empty', text);
+    if (isError) p.setAttribute('role', 'alert');
+    target.appendChild(p);
   }
 
   // 2026-10-23 → 23 Oct / 23 Oct
@@ -130,7 +133,7 @@
   function renderStack() {
     const stack = $('projects');
     stack.replaceChildren();
-    if (!projects.length) return empty(stack, t(window.JOURNEY ? 'projects.empty' : 'projects.error'));
+    if (!projects.length) return empty(stack, t(window.JOURNEY ? 'projects.empty' : 'projects.error'), !window.JOURNEY);
     projects.forEach((p, i) => {
       const f = el('article', 'project-card');
       f.id = `project-${p.id}`;
@@ -170,7 +173,7 @@
       right.appendChild(latest);
       f.append(left, right);
       const seq = sequences[p.id];
-      if (seq === 'error') f.appendChild(el('p', 'empty', t('sequence.error')));
+      if (seq === 'error') empty(f, t('sequence.error'), true);
       else if (seq) f.appendChild(sequence(seq));
       stack.appendChild(f);
     });
@@ -191,7 +194,7 @@
     frame.replaceChildren();
     const lines = projects.filter((p) => entriesOf(p.id).length)
       .sort((a, b) => (entriesOf(a.id).at(-1).date < entriesOf(b.id).at(-1).date ? -1 : 1));
-    if (!lines.length) return empty(frame, t(window.JOURNEY ? 'map.empty' : 'projects.error'));
+    if (!lines.length) return empty(frame, t(window.JOURNEY ? 'map.empty' : 'projects.error'), !window.JOURNEY);
     const dates = log.map((j) => day(j.date).getTime());
     const t0 = Math.min(...dates), t1 = Math.max(...dates);
     const W = 1100, G = 170, D = 40, H0 = 46, STEP = 46;
@@ -273,7 +276,7 @@
   function renderLog() {
     list.textContent = '';
     const rows = log.filter((j) => !current || j.project === current);
-    if (!rows.length) return empty(list, t(window.JOURNEY ? 'log.empty' : 'projects.error'));
+    if (!rows.length) return empty(list, t(window.JOURNEY ? 'log.empty' : 'projects.error'), !window.JOURNEY);
     rows.forEach((j) => {
       const li = el('li', 'entry');
       li.style.setProperty('--c', colorOf(byId[j.project]));
