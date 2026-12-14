@@ -122,6 +122,9 @@ for (const page of ['index.html', '404.html']) {
     assert(!/<img\b(?![^>]*\balt=)/.test(html), 'img without alt');
   });
 }
+test('index.html: a single canonical link', () => {
+  assert((read('index.html').match(/rel="canonical"/g) || []).length === 1, 'canonical must appear once');
+});
 test('index.html: og:title and og:description', () => {
   const html = read('index.html');
   assert(/property="og:title"/.test(html) && /property="og:description"/.test(html), 'og tags missing');
