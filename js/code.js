@@ -188,7 +188,12 @@
 
   // ---- 02 the metro map: one line per project, one station per day with a step
   const NS = 'http://www.w3.org/2000/svg';
-  const svgEl = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v)); return n; };
+  const svgEl = (tag, attrs) => { const n = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => {
+    // a style attribute set as text is blocked by the CSP (style-src 'self'): go through the CSSOM
+    if (k === 'style') String(v).split(';').filter(Boolean).forEach((d) => { const i = d.indexOf(':'); n.style.setProperty(d.slice(0, i).trim(), d.slice(i + 1).trim()); });
+    else n.setAttribute(k, v);
+  });
+  return n; };
   function renderMap() {
     const frame = $('map');
     frame.replaceChildren();
