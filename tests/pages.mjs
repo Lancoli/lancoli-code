@@ -83,6 +83,20 @@ test('ids in index.html are unique', () => {
   const dup = ids.filter((id, i) => ids.indexOf(id) !== i);
   assert(dup.length === 0, `duplicate id: ${[...new Set(dup)].join(', ')}`);
 });
+test('in-page anchors (#x) point to an existing id', () => {
+  const html = read('index.html');
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const missing = [...new Set([...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]))].filter((a) => !ids.has(a));
+  assert(missing.length === 0, `anchor without target: ${missing.join(', ')}`);
+});
+test('every page declares lang, title and description', () => {
+  for (const f of ['index.html', '404.html']) {
+    const html = read(f);
+    assert(/<html lang="[a-z]{2}"/.test(html), `${f}: no lang`);
+    assert(/<title[^>]*>[^<]+<\/title>/.test(html), `${f}: no title`);
+    assert(/<meta name="description" content="[^"]+"/.test(html), `${f}: no description`);
+  }
+});
 test("keys called as t('...') in js/ exist in fr.json and en.json", () => {
   const fr = JSON.parse(read('i18n/fr.json')), en = JSON.parse(read('i18n/en.json'));
   const keys = new Set();
