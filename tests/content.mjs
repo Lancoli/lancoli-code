@@ -93,6 +93,11 @@ test('no empty translation', () => {
   const empty = Object.keys(fr).filter((k) => !String(fr[k]).trim() || !String(en[k] ?? '').trim());
   assert(empty.length === 0, `empty: ${empty.join(', ')}`);
 });
+test('no orphan key: every key of fr.json is referenced somewhere', () => {
+  const corpus = ['index.html', '404.html', 'js/code.js', 'js/journey.js'].map(read).join('\n');
+  const orphans = Object.keys(fr).filter((k) => !corpus.includes(k));
+  assert(orphans.length === 0, `unused: ${orphans.join(', ')}`);
+});
 
 console.log('\n' + '─'.repeat(50));
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
