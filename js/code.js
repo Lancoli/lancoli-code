@@ -89,6 +89,7 @@
   function renderBrief() {
     const kinds = [];
     projects.forEach((p) => { const k = kindOf(p); if (!kinds.includes(k)) kinds.push(k); });
+    if (!projects.length) { $('summary').replaceChildren(); return empty($('summary'), t(window.JOURNEY ? 'projects.empty' : 'projects.error'), !window.JOURNEY); }
     $('summary').replaceChildren(...kinds.map((k) => {
       const col = el('div', 'brief');
       col.appendChild(el('p', 'brief-kind', k));
@@ -281,7 +282,16 @@
   function renderLog() {
     list.textContent = '';
     const rows = log.filter((j) => !current || j.project === current);
-    if (!rows.length) return empty(list, t(window.JOURNEY ? 'log.empty' : 'projects.error'), !window.JOURNEY);
+    if (!rows.length) {
+      empty(list, t(window.JOURNEY ? 'log.empty' : 'projects.error'), !window.JOURNEY);
+      if (current) { // filter with no entry: a way out, not a dead end
+        const all = el('button', 'chip', t('filters.all'));
+        all.type = 'button';
+        all.addEventListener('click', () => filter(''));
+        list.appendChild(all);
+      }
+      return;
+    }
     rows.forEach((j) => {
       const li = el('li', 'entry');
       li.style.setProperty('--c', colorOf(byId[j.project]));
