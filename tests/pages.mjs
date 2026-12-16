@@ -89,6 +89,14 @@ test('in-page anchors (#x) point to an existing id', () => {
   const missing = [...new Set([...html.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]))].filter((a) => !ids.has(a));
   assert(missing.length === 0, `anchor without target: ${missing.join(', ')}`);
 });
+test('every local src/href of index.html points to an existing file', () => {
+  const missing = localRefs(read('index.html')).filter((r) => !existsSync(join(ROOT, r.replace(/^\//, ''))));
+  assert(missing.length === 0, `not found: ${missing.join(', ')}`);
+});
+test('data/*.json files are valid JSON', () => {
+  if (!existsSync(join(ROOT, 'data'))) return;
+  for (const f of readdirSync(join(ROOT, 'data')).filter((n) => n.endsWith('.json'))) JSON.parse(read(`data/${f}`));
+});
 test('every page declares lang, title and description', () => {
   for (const f of ['index.html', '404.html']) {
     const html = read(f);
