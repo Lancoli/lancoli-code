@@ -36,6 +36,7 @@
   "notfound.heading": "Nothing here.",
   "notfound.text": "This page does not exist or has moved.",
   "notfound.title": "Page not found — Lancoli Code",
+  "og.description": "User experience, design and front-end development. Each project, what it is for, who it is for, and how it is built.",
   "project.idea": "Idea",
   "project.image_alt": "Screenshot of the {name} project",
   "project.local": "Local, not online",

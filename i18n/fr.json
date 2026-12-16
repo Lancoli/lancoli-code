@@ -36,6 +36,7 @@
   "notfound.heading": "Rien ici.",
   "notfound.text": "Cette page n’existe pas ou a changé d’adresse.",
   "notfound.title": "Page introuvable — Lancoli Code",
+  "og.description": "Expérience utilisateur, design et développement front. Chaque projet, à quoi il sert, pour qui, et comment il est fait.",
   "project.idea": "Idée",
   "project.image_alt": "Capture d'écran du projet {name}",
   "project.local": "Local, pas en ligne",
