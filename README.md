@@ -34,13 +34,15 @@ Static site, no build step.
 - `index.html` (the page), `404.html`, `robots.txt`, `sitemap.xml`
 - `README.md`, `CLAUDE.md`, `CHANGELOG.md`, `SECURITY.md`, `LICENSE`, `package.json`, `jalons.json`, `.github/workflows/`
 - `css/code.css`, `js/` (`code.js` page, `journey.js` content, `i18n.js`, `analytics.js`), `i18n/`, `data/`, `assets/`
-- `tests/` (`smoke`, `content`, `units`, `pages`, `e2e`), `tools/` (`capture-projects.js`, `sequence.mjs`, `generate-og-image-playwright.mjs`), `docs/` (product, operations, privacy, design system and its `design-baseline.json`), `retours/` (feedback widget, shared copy)
+- `tests/` (`smoke`, `content`, `units`, `pages`, `helpers`, `a11y`, `analytics`, `e2e`), `tools/` (`capture-projects.js`, `sequence.mjs`, `generate-og-image-playwright.mjs`), `docs/` (product, operations, privacy, design system and its `design-baseline.json`), `retours/` (feedback widget, shared copy; `retours-config.example.js` is the valueless template, `retours-config.js` is local)
 
 ## Tests
 
 - `npm test`: `tests/smoke.mjs` (page and resources), `tests/content.mjs` (links, `journey.js` data, i18n keys), then
   `tests/units.mjs` (`js/i18n.js` functions, script syntax, i18n placeholders, sequence data), then `tests/pages.mjs`
-  (404 links, robots/sitemap, valid JSON files, unique ids, i18n keys called from JS).
+  (404 links, robots/sitemap, valid JSON files, unique ids, i18n keys called from JS), then `tests/helpers.mjs`
+  (helpers of `js/code.js` and the map), `tests/a11y.mjs` (AA contrasts, visible focus, accessible names) and
+  `tests/analytics.mjs` (`js/analytics.js` sends nothing without an id, honours Do Not Track / Global Privacy Control).
 - `npm run test:e2e`: `tests/e2e.mjs`, critical path in a browser with the production CSP.
 
 ## Quality
