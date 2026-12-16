@@ -40,7 +40,7 @@ test('no outline removed without a visible replacement', () => {
   assert.deepEqual(bad, []);
 });
 test('every interactive control has a :focus-visible style', () => {
-  for (const sel of ['.skip', '.nav a', '.lang-switch', '.door', '.chip', 'a.card', '.map-station']) {
+  for (const sel of ['.skip', '.nav a', '.lang-switch', '.door', '.chip', 'a.card', '.map-station', '.brief-project', 'a.project-card-status']) {
     assert.ok(css.includes(`${sel}:focus-visible`), sel);
   }
 });
@@ -51,6 +51,10 @@ test('language button named, skip link and main landmark', () => {
 });
 test('map stations are focusable and named', () => {
   assert.match(code, /tabindex: '0', role: 'button', 'aria-label'/);
+});
+test('filter chips expose their state; text never uses the raw project colour', () => {
+  assert.match(code, /aria-pressed/);
+  assert.ok(!/(^|[\s;{])color:\s*var\(--c\)/m.test(css), 'text uses --c-text, not --c');
 });
 test('reduced motion respected', () => {
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
