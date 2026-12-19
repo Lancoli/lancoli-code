@@ -159,5 +159,29 @@ test('i18n meta.title <= 60 and meta.description <= 155 in both languages', () =
   }
 });
 
+test('404.html: noindex, og:title/description/image', () => {
+  const html = read('404.html');
+  assert(/name="robots" content="noindex"/.test(html), 'noindex missing');
+  for (const p of ['og:title', 'og:description', 'og:image']) assert(new RegExp(`property="${p}" content=`).test(html), `${p} missing or malformed`);
+});
+test('no HTML attribute glued to the previous one (missing space)', () => {
+  for (const f of ['index.html', '404.html']) assert(!/="[^"]*"[a-zA-Z-]+=/.test(read(f)), `${f}: attribute without space`);
+});
+test('sitemap url matches the canonical of index.html', () => {
+  const canon = read('index.html').match(/rel="canonical" href="([^"]+)"/)?.[1];
+  assert(canon && sitemap.includes(`<loc>${canon}</loc>`), `canonical ${canon} not in sitemap`);
+});
+test('data-i18n-attr keys exist in fr.json and en.json', () => {
+  const dicts = ['fr', 'en'].map((l) => JSON.parse(read(`i18n/${l}.json`)));
+  for (const f of ['index.html', '404.html']) {
+    for (const m of read(f).matchAll(/data-i18n-attr="([^"]+)"/g)) {
+      for (const pair of m[1].split(';')) {
+        const key = pair.split(':')[1]?.trim();
+        assert(key && dicts.every((d) => key in d), `${f}: unknown key ${key}`);
+      }
+    }
+  }
+});
+
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
