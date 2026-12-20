@@ -33,6 +33,11 @@ for (const [label, block] of [['light', light], ['dark', dark]]) {
   test(`AA contrast ${label}: --muted on sheet`, () => {
     assert.ok(ratio(color(token(block, 'muted')), bg('sheet')) >= 4.5);
   });
+  test(`AA contrast ${label}: --accent on sheet, --ink on paper, --paper on --ink (skip, chips, filled door)`, () => {
+    assert.ok(ratio(color(token(block, 'accent')), bg('sheet')) >= 4.5, 'accent/sheet');
+    assert.ok(ratio(color(token(block, 'ink')), bg('paper')) >= 4.5, 'ink/paper');
+    assert.ok(ratio(bg('paper'), color(token(block, 'ink'))) >= 4.5, 'paper/ink');
+  });
 }
 
 test('no outline removed without a visible replacement', () => {
