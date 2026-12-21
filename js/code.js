@@ -149,6 +149,11 @@
       if (p.image) {
         const img = el('img', 'project-card-image');
         img.src = p.image;
+        // Lighter variant for narrow screens (mobile), when it exists.
+        if (p.image800) {
+          img.srcset = `${p.image800} 800w, ${p.image} 1600w`;
+          img.sizes = '(max-width: 800px) 100vw, 1200px';
+        }
         img.alt = t('project.image_alt', { name: pick(p.name) });
         img.loading = 'lazy';
         img.decoding = 'async';

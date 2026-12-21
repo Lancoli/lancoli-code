@@ -40,6 +40,7 @@ window.JOURNEY = {
       stack: ['JavaScript', 'Web Audio', 'Web Workers', 'Canvas', 'MediaRecorder', 'ONNX Runtime', 'WebGPU', 'Demucs', 'Motion'],
       sequence: 'mastering', // data/sequence-mastering.json, built by tools/sequence.mjs
       image: 'assets/studio.jpg.webp',
+      image800: 'assets/studio-800.webp', // variant for srcset
     },
     {
       id: 'jondi',
@@ -52,6 +53,7 @@ window.JOURNEY = {
       description: { fr: 'Agrégateur des événements à Dijon, croisé avec le réseau Divia.', en: 'Aggregator of events in Dijon, matched with the Divia transit network.' },
       stack: ['Node.js', 'Cheerio', 'Leaflet', 'GTFS'],
       image: 'assets/jondi.jpg.webp',
+      image800: 'assets/jondi-800.webp', // variant for srcset
     },
     {
       id: 'jardin',
@@ -105,6 +107,7 @@ window.JOURNEY = {
       },
       stack: ['Node.js', 'three.js', 'Playwright'],
       image: 'assets/hal.jpg.webp',
+      image800: 'assets/hal-800.webp', // variant for srcset
     },
     {
       id: 'kairos',
