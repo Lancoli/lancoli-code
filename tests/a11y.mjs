@@ -61,6 +61,11 @@ test('filter chips expose their state; text never uses the raw project colour', 
   assert.match(code, /aria-pressed/);
   assert.ok(!/(^|[\s;{])color:\s*var\(--c\)/m.test(css), 'text uses --c-text, not --c');
 });
+test('tab order stays natural: no positive tabindex, 404 has a main landmark', () => {
+  const page404 = readFileSync(new URL('../404.html', import.meta.url), 'utf8');
+  for (const src of [html, page404, code]) assert.ok(!/tabindex(="|: ')[1-9]/.test(src), 'positive tabindex');
+  assert.match(page404, /<main[ >]/);
+});
 test('reduced motion respected', () => {
   assert.ok(css.includes('prefers-reduced-motion: reduce'));
 });
