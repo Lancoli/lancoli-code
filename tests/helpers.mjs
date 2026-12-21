@@ -73,6 +73,40 @@ test('every project has a name and a bilingual description', () => {
   for (const p of projects) assert(p.name && p.description?.fr && p.description?.en, `${p.id}: incomplete`);
 });
 
+console.log('\n4. el, tags, empty (DOM builders)');
+// Minimal fake DOM: enough to observe what the builders produce.
+const fakeDoc = {
+  createElement: (tag) => ({ tag, className: '', textContent: '', attrs: {}, children: [],
+    setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); return c; } }),
+};
+const builders = { document: fakeDoc };
+vm.runInNewContext([
+  cut(/function el\(tag, cls, text\) \{[\s\S]*?\n  \}\n/, 'el'),
+  cut(/function tags\(list\) \{[\s\S]*?\n  \}\n/, 'tags'),
+  cut(/function empty\(target, text, isError\) \{[\s\S]*?\n  \}\n/, 'empty'),
+  'this.el = el; this.tags = tags; this.empty = empty;',
+].join('\n'), builders);
+test('el sets tag, class and text; skips both when absent', () => {
+  const a = builders.el('p', 'x', 'hi');
+  assert(a.tag === 'p' && a.className === 'x' && a.textContent === 'hi', 'wrong element');
+  const b = builders.el('div');
+  assert(b.className === '' && b.textContent === '', 'unexpected class or text');
+});
+test('tags builds one <li> per item, and an empty <ul> for nothing', () => {
+  const ul = builders.tags(['a', 'b']);
+  assert(ul.tag === 'ul' && ul.className === 'tags' && ul.children.length === 2, 'wrong list');
+  assert(ul.children[1].textContent === 'b', 'wrong item text');
+  assert(builders.tags().children.length === 0 && builders.tags(null).children.length === 0, 'not empty');
+});
+test('empty appends a paragraph; only an error gets role="alert"', () => {
+  const target = fakeDoc.createElement('section');
+  builders.empty(target, 'rien', false);
+  builders.empty(target, 'oups', true);
+  assert(target.children.length === 2 && target.children[0].className === 'empty', 'not appended');
+  assert(!('role' in target.children[0].attrs), 'role on a plain empty state');
+  assert(target.children[1].attrs.role === 'alert', 'error not announced');
+});
+
 console.log('\n' + '─'.repeat(50));
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
