@@ -31,10 +31,10 @@
       "id": "auto-github",
       "texte": "N0 · sur GitHub, à jour (origin, 0 commit non poussé)",
       "pour": "github",
-      "preuve": "3 commit(s) non poussé(s)",
-      "fait": false,
+      "preuve": "7 commit(s) non poussé(s)",
+      "fait": true,
       "auto": true,
-      "fait_le": "2026-11-29T06:55:08.948Z"
+      "fait_le": "2026-12-21T17:17:10.102Z"
     },
     {
       "id": "auto-readme",
@@ -49,10 +49,10 @@
       "id": "auto-git",
       "texte": "N0 · dépôt git propre (rien en attente de commit)",
       "pour": "git",
-      "preuve": "5 fichier(s) non commité(s)",
+      "preuve": "1 fichier(s) non commité(s)",
       "fait": false,
       "auto": true,
-      "fait_le": "2026-11-29T05:20:10.520Z"
+      "fait_le": "2026-11-30T17:23:45.868Z"
     },
     {
       "id": "auto-liens",
@@ -101,32 +101,31 @@
     }
   ],
   "etat": {
-    "date": "2026-11-29T08:58:42.484Z",
-    "niveau": "N1",
-    "prochain": "N2",
+    "date": "2026-12-21T17:17:10.102Z",
+    "niveau": "N0",
+    "prochain": "N1",
     "bloque": [
-      "mentions",
-      "en-ligne"
+      "navigation"
     ],
     "humain": {},
     "criteres": {
       "git": {
         "ok": false,
-        "preuve": "5 fichier(s) non commité(s)",
+        "preuve": "1 fichier(s) non commité(s)",
         "niveau": "N0",
         "texte": "dépôt git propre (rien en attente de commit)",
         "type": "avert"
       },
       "github": {
-        "ok": false,
-        "preuve": "3 commit(s) non poussé(s)",
+        "ok": true,
+        "preuve": "Lancoli/lancoli-code.git",
         "niveau": "N0",
         "texte": "sur GitHub, à jour (origin, 0 commit non poussé)",
         "type": "avert"
       },
       "readme": {
         "ok": true,
-        "preuve": "1825 caractères",
+        "preuve": "3875 caractères",
         "niveau": "N0",
         "texte": "README : ce que c'est, comment le lancer (≥ 300 caractères)",
         "type": "auto"
@@ -140,23 +139,30 @@
       },
       "liens": {
         "ok": true,
-        "preuve": "24 références",
+        "preuve": "26 références",
         "niveau": "N1",
         "texte": "tout ce qui est cité existe (tools/liens.mjs)",
         "type": "auto"
       },
       "console": {
         "ok": true,
-        "preuve": "1 page(s) sans erreur",
+        "preuve": "1 page(s) sans erreur (dernier passage)",
         "niveau": "N1",
         "texte": "chaque page s'ouvre sans erreur JS ni ressource en erreur",
         "type": "auto"
       },
       "mobile": {
         "ok": true,
-        "preuve": "1 page(s) à 375 px",
+        "preuve": "1 page(s) à 375 px (dernier passage)",
         "niveau": "N1",
         "texte": "aucune page plus large que 375 px",
+        "type": "auto"
+      },
+      "navigation": {
+        "ok": null,
+        "preuve": "navigateur non lancé",
+        "niveau": "N1",
+        "texte": "one can always go back: a visible way back on every page, Back returns to the page left",
         "type": "auto"
       },
       "remplissage": {
@@ -181,8 +187,8 @@
         "type": "auto"
       },
       "meta": {
-        "ok": true,
-        "preuve": "1 page(s) complètes",
+        "ok": false,
+        "preuve": "1/1 page(s) incomplète(s) — index.html : title",
         "niveau": "N2",
         "texte": "lang, title, description, viewport, favicon, og:image sur chaque page",
         "type": "auto"
@@ -210,14 +216,14 @@
       },
       "lighthouse": {
         "ok": true,
-        "preuve": "mobile : perf 100, bonnes pratiques 100, SEO 100",
+        "preuve": "mobile : perf 100 (médiane de 100/100/99), bonnes pratiques 100, SEO 100 (dernier passage)",
         "niveau": "N2",
         "texte": "Lighthouse : perf ≥ 80, bonnes pratiques ≥ 90, SEO ≥ 90",
         "type": "auto"
       },
       "a11y": {
         "ok": true,
-        "preuve": "1 page(s) à 375 px, 0 violation grave",
+        "preuve": "1 page(s) à 375 px, 0 violation grave (dernier passage)",
         "niveau": "N2",
         "texte": "axe-core : 0 violation serious ou critical",
         "type": "auto"
@@ -280,28 +286,28 @@
       },
       "tests": {
         "ok": true,
-        "preuve": "npm test : vert — Tests: 21 total, 21 passed, 0 failed",
+        "preuve": "npm test : vert — Tests: 19 total, 19 passed, 0 failed (dernier passage)",
         "niveau": "N3",
         "texte": "la suite de tests du projet passe",
         "type": "auto"
       },
       "ci": {
         "ok": null,
-        "preuve": "quality.yml présent ; gh absent, dernier passage non lu",
+        "preuve": "gh : pas de réponse",
         "niveau": "N3",
         "texte": "GitHub Actions lance les tests à chaque push, dernier passage vert",
         "type": "auto"
       },
       "perf-budget": {
         "ok": true,
-        "preuve": "mobile : perf 100, accessibilité 100",
+        "preuve": "mobile : perf 100 (médiane de 100/100/99), accessibilité 100 (dernier passage)",
         "niveau": "N3",
         "texte": "Lighthouse mobile : perf ≥ 90, accessibilité ≥ 95",
         "type": "auto"
       },
       "i18n": {
         "ok": true,
-        "preuve": "48 clés, fr = en",
+        "preuve": "54 clés, fr = en",
         "niveau": "N3",
         "texte": "textes visiteur en français et en anglais (mêmes clés)",
         "type": "auto"
