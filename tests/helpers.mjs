@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Lancoli Code helper tests: pure helpers of js/code.js (day, short, isExternal) and metro-map data of journey.js.
+// Lancoli Code helper tests: pure helpers of js/code.js (day, short, isExternal, link) and metro-map data of journey.js.
 // code.js is an IIFE tied to the DOM: the helpers are cut out of the source and run in a vm sandbox.
 // Usage: node tests/helpers.mjs (exit 0 = pass).
 import { readFileSync } from 'node:fs';
@@ -26,12 +26,13 @@ const code = [
   cut(/const day = [^\n]*\n/, 'day'),
   cut(/function short\(iso\) \{[\s\S]*?\n  \}\n/, 'short'),
   cut(/function isExternal\(url\) \{[\s\S]*?\n  \}\n/, 'isExternal'),
+  cut(/function link\(node, url\) \{[\s\S]*?\n  \}\n/, 'link'),
 ].join('\n');
 
 function sandbox(lang = 'en-GB', href = 'https://lancoli.fr/code/') {
   const u = new URL(href);
   const s = { i18n: { locale: () => lang }, location: { href, origin: u.origin }, URL, Date, isNaN };
-  vm.runInNewContext(`${code}\nthis.short = short; this.isExternal = isExternal;`, s);
+  vm.runInNewContext(`${code}\nthis.short = short; this.isExternal = isExternal; this.link = link;`, s);
   return s;
 }
 
@@ -51,6 +52,14 @@ test('same origin is internal', () => assert(sandbox().isExternal('https://lanco
 test('relative portfolio path is internal', () => assert(sandbox().isExternal('../Lancoli/') === false, 'external'));
 test('another origin is external', () => assert(sandbox().isExternal('https://github.com/x') === true, 'internal'));
 test('an unparsable url is not external', () => assert(sandbox().isExternal('http://[') === false, 'external'));
+test('link sets href; only an external url opens a new tab with noopener', () => {
+  const s = sandbox();
+  const ext = {}, int = {};
+  s.link(ext, 'https://github.com/x');
+  s.link(int, '../Lancoli/');
+  assert(ext.href === 'https://github.com/x' && ext.target === '_blank' && ext.rel === 'noopener', 'external link not hardened');
+  assert(int.href === '../Lancoli/' && !('target' in int) && !('rel' in int), 'internal link must stay in the tab');
+});
 
 console.log('\n3. Metro map data');
 const J = {};
