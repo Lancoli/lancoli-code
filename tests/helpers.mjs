@@ -116,6 +116,32 @@ test('empty appends a paragraph; only an error gets role="alert"', () => {
   assert(target.children[1].attrs.role === 'alert', 'error not announced');
 });
 
+console.log('\n5. entriesOf, colorOf, kindOf (log and project lookups)');
+const lookups = {
+  log: [{ project: 'a', date: '2026-01-02' }, { project: 'b', date: '2026-01-01' }, { project: 'a', date: '2026-01-01' }],
+  pick: (v) => (v && v.fr) || '',
+  t: (k) => `<${k}>`,
+};
+vm.runInNewContext([
+  cut(/const entriesOf = [^\n]*\n/, 'entriesOf'),
+  cut(/const colorOf = [^\n]*\n/, 'colorOf'),
+  cut(/const kindOf = [^\n]*\n/, 'kindOf'),
+  'this.entriesOf = entriesOf; this.colorOf = colorOf; this.kindOf = kindOf;',
+].join('\n'), lookups);
+test('entriesOf keeps only the entries of one project, in log order', () => {
+  const a = lookups.entriesOf('a');
+  assert(a.length === 2 && a[0].date === '2026-01-02', 'wrong entries');
+  assert(lookups.entriesOf('zzz').length === 0, 'unknown project not empty');
+});
+test('colorOf uses the project colour, else the accent variable', () => {
+  assert(lookups.colorOf({ color: '#123456' }) === '#123456', 'colour ignored');
+  assert(lookups.colorOf({}) === 'var(--accent)' && lookups.colorOf(undefined) === 'var(--accent)', 'no fallback');
+});
+test('kindOf uses the project kind, else the "other" label', () => {
+  assert(lookups.kindOf({ kind: { fr: 'Outil' } }) === 'Outil', 'kind ignored');
+  assert(lookups.kindOf({ kind: {} }) === '<kind.other>', 'no fallback');
+});
+
 console.log('\n' + '─'.repeat(50));
 console.log(`Tests: ${passed + failed} total, ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
