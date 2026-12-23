@@ -25,6 +25,7 @@ window.JOURNEY = {
       },
       stack: ['HTML', 'CSS', 'JavaScript', 'i18n', 'three.js', 'WebGL', 'Canvas'],
       image: 'assets/lancoli.jpg.webp',
+      image800: 'assets/lancoli-800.webp', // variante pour srcset
     },
     {
       id: 'studio',
